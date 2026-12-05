@@ -20,6 +20,7 @@ function useIsClient() {
 interface PhotoLightboxProps {
   photo: PhotoItem | null;
   album: PhotoAlbum | null;
+  previewSrc: string;
   currentIndex: number;
   totalPhotos: number;
   locale: Locale;
@@ -32,6 +33,7 @@ interface PhotoLightboxProps {
 export function PhotoLightbox({
   photo,
   album,
+  previewSrc,
   currentIndex,
   totalPhotos,
   locale,
@@ -45,6 +47,7 @@ export function PhotoLightbox({
   const [zoom, setZoom] = useState(1);
   const [pan, setPan] = useState({ x: 0, y: 0 });
   const [isDragging, setIsDragging] = useState(false);
+  const [originalStatus, setOriginalStatus] = useState<"loading" | "loaded" | "failed">("loading");
 
   const stageRef = useRef<HTMLDivElement>(null);
   const dragStartRef = useRef({ x: 0, y: 0 });
@@ -359,19 +362,39 @@ export function PhotoLightbox({
               transform: `translate3d(${pan.x}px, ${pan.y}px, 0) scale(${zoom})`,
               transition: isDragging ? "none" : "transform 0.15s ease-out",
             }}
-            className="h-full w-full flex items-center justify-center pointer-events-none select-none p-4 sm:p-8"
+            className="grid h-full w-full grid-cols-1 grid-rows-1 pointer-events-none select-none p-4 sm:p-8"
           >
+            {originalStatus !== "loaded" ? (
+              <Image
+                src={previewSrc}
+                alt=""
+                width={photo.preview.width}
+                height={photo.preview.height}
+                unoptimized
+                loading="eager"
+                draggable={false}
+                className="col-start-1 row-start-1 size-full min-h-0 object-contain"
+              />
+            ) : null}
             <Image
               src={photo.src}
               alt={photoTitle}
-              width={photo.width || 1600}
-              height={photo.height || 1200}
+              width={photo.preview.width}
+              height={photo.preview.height}
               unoptimized
-              priority
+              loading="eager"
+              fetchPriority="high"
               draggable={false}
-              className="max-h-full max-w-full w-auto h-auto object-contain rounded-none select-none pointer-events-none"
+              onLoad={() => setOriginalStatus("loaded")}
+              onError={() => setOriginalStatus("failed")}
+              className={`col-start-1 row-start-1 size-full min-h-0 object-contain ${originalStatus === "loaded" ? "" : "opacity-0"}`}
             />
           </div>
+          {originalStatus === "failed" ? (
+            <p role="status" className="absolute bottom-4 z-10 rounded bg-black/80 px-3 py-2 text-sm text-white">
+              {labels.loadError}
+            </p>
+          ) : null}
         </div>
 
         {/* Right Sidebar Info Panel (Fixed consistent width, always stable) */}

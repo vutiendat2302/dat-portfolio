@@ -91,6 +91,7 @@ export interface Dictionary {
     allAlbums: string;
     lightbox: {
       download: string;
+      loadError: string;
       copyLink: string;
       copied: string;
       close: string;

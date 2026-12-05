@@ -192,5 +192,100 @@
         "height": 3376
       }
     ]
+  },
+  {
+    "id": "thang",
+    "slug": "thang",
+    "title": "Bản cập nhật tuổi mới",
+    "description": "Chính thức nâng cấp thêm một tuổi. Chúc mừng sinh nhật bạn.",
+    "category": "everyone",
+    "story": "Ngày 05/12/2026, nhóm Đoàn viên gương mẫu tổ chức buổi gặp mặt, kết hợp chúc mừng sinh nhật muộn bạn Thắng (02/12/2026).  Tỷ lệ tham dự đạt 75% (3/4 thành viên). Nội dung chính: chúc mừng sinh nhật Thắng, cập nhật tình hình công việc của các thành viên, nghe bạn Quỳnh than về trường Dược, sau đó nghe bạn Quỳnh than về mọi thứ. Tranh thủ ghi lại vài khoảnh khắc làm minh chứng nhóm vẫn còn hoạt động. Chúc bạn Thắng tuổi mới nhiều tiền, bớt báo và sớm thoát ế. Buổi gặp bắt đầu lúc 20h00 và kết thúc vào lúc 22h30.",
+    "credits": {
+      "title": "Người chụp thì đẹp zai còn Thắng thì cầm bánh",
+      "photographer": {
+        "name": "Đạt",
+        "role": "Photographer có nhiều kinh nghiệm",
+        "note": "Máy ảnh xịn, còn mẫu thì hên xui."
+      },
+      "model": {
+        "name": "Thắng",
+        "role": "Main character",
+        "note": "Thêm một tuổi, độ trưởng thành đang chờ cập nhật."
+      }
+    },
+    "year": "2026",
+    "coverImage": "/photos/everyone/thang/DAT01586.JPG",
+    "photos": [
+      {
+        "id": "thang-dat01586",
+        "src": "/photos/everyone/thang/DAT01586.JPG",
+        "title": "Phiên bản chưa hoàn thiện",
+        "date": "05/12/2026",
+        "location": "",
+        "exif": {
+          "camera": "Sony ILCE-6400",
+          "lens": "E PZ 16-50mm F3.5-5.6 OSS II",
+          "aperture": "f/3.5",
+          "shutterSpeed": "1/50s",
+          "iso": "800",
+          "focalLength": "16mm"
+        },
+        "extra": {
+          "dimensions": "6000 × 3376",
+          "software": "ILCE-6400 v2.00"
+        },
+        "aspectRatio": "landscape",
+        "width": 6000,
+        "height": 3376
+      },
+      {
+        "id": "thang-dat01589",
+        "src": "/photos/everyone/thang/DAT01589.JPG",
+        "title": "Thắng và hành trình lão hóa",
+        "date": "05/12/2026",
+        "location": "",
+        "exif": {
+          "camera": "Sony ILCE-6400",
+          "lens": "E PZ 16-50mm F3.5-5.6 OSS II",
+          "aperture": "f/3.5",
+          "shutterSpeed": "1/50s",
+          "iso": "800",
+          "focalLength": "16mm"
+        },
+        "extra": {
+          "dimensions": "6000 × 3376",
+          "software": "ILCE-6400 v2.00"
+        },
+        "aspectRatio": "landscape",
+        "width": 6000,
+        "height": 3376
+      },
+      {
+        "id": "thang-dat01590",
+        "src": "/photos/everyone/thang/DAT01590.JPG",
+        "title": "Thắng.exe – Annual Update 2026",
+        "date": "05/12/2026",
+        "location": "",
+        "exif": {
+          "camera": "Sony ILCE-6400",
+          "lens": "E PZ 16-50mm F3.5-5.6 OSS II",
+          "aperture": "f/4",
+          "shutterSpeed": "1/50s",
+          "iso": "800",
+          "focalLength": "22mm"
+        },
+        "extra": {
+          "dimensions": "6000 × 3376",
+          "software": "ILCE-6400 v2.00"
+        },
+        "aspectRatio": "landscape",
+        "width": 6000,
+        "height": 3376
+      }
+    ],
+    "date": "05/12/2026",
+    "camera": "Sony ILCE-6400",
+    "lens": "E PZ 16-50mm F3.5-5.6 OSS II",
+    "stats": "3 ảnh (3 ảnh ngang) · Tối đa 6000px"
   }
 ]

@@ -131,6 +131,8 @@ Ngôn ngữ mặc định là tiếng Việt (`vi`). Khi người dùng vào `/`
 | `/{locale}/projects/[slug]` | Chi tiết dự án, công nghệ, kiến trúc, link demo/source code |
 | `/{locale}/blog` | Blog kỹ thuật & ghi chép phát triển sản phẩm |
 | `/{locale}/blog/[slug]` | Đọc bài viết Markdown với typography tối ưu |
+| `/{locale}/photos` | Danh sách album ảnh |
+| `/{locale}/photos/[slug]` | Ảnh bìa, lưới ảnh và cửa sổ xem ảnh chi tiết |
 | `/{locale}/cv` | Sơ yếu lý lịch chuẩn trang in A4 kèm PDF download |
 | `/{locale}/contact` | Kênh kết nối & thông tin liên hệ trực tiếp |
 | `/{locale}/privacy` | Chính sách quyền riêng tư & bảo vệ dữ liệu khách truy cập |
@@ -159,6 +161,21 @@ npm run translate
 * Tự động quét và dịch toàn bộ bài viết mới tại `content/posts/vi/` sang `en/` và `zh-TW/`.
 * Tự động quét và dịch các file dữ liệu tại `data/source/` sang `data/translations/`.
 * Quản lý trạng thái qua mã băm `.hashes.json`, không dịch lại nếu nội dung tiếng Việt không thay đổi.
+
+---
+
+## Tạo album và thêm ảnh
+
+Xem [hướng dẫn tạo album và viết bài kỹ thuật](docs/huong-dan-xuat-ban-noi-dung.md) để xem ví dụ, mẫu frontmatter và checklist trước khi xuất bản.
+
+1. Đặt ảnh gốc trong `public/photos/me/<slug-album>/` hoặc `public/photos/everyone/<slug-album>/`.
+2. Chạy `npm run exif` để tìm hoặc tạo album theo thư mục và điền EXIF. Có thể sửa tiêu đề, mô tả hoặc ảnh bìa trong `data/source/photos.json` sau khi đồng bộ.
+3. Chạy `npm run translate` để cập nhật `data/translations/photos.json`, sau đó chạy `npm run photos:variants` để tạo WebP cho các ảnh đã có trong dữ liệu xuất bản.
+4. Commit ảnh gốc mới, dữ liệu album, `data/photoVariants.json` và các file WebP mới trong `public/photo-variants/` cùng nhau.
+
+Lưới ảnh và thẻ album dùng WebP theo chiều rộng hiển thị. Bìa bên trong album tải file gốc. Khi bấm xem ảnh, cửa sổ xem hiển thị thumbnail đã tải nếu có, rồi thay bằng file JPEG/PNG gốc.
+
+`npm run build` kiểm tra các bản WebP trước khi biên dịch. Nếu build báo ảnh bị thiếu hoặc đã cũ, chạy lại `npm run photos:variants` và commit các file vừa cập nhật.
 
 ---
 

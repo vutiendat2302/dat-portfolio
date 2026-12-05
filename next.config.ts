@@ -5,6 +5,14 @@ const nextConfig: NextConfig = {
   experimental: {
     useTypeScriptCli: false,
   },
+  async headers() {
+    return [
+      {
+        source: "/photo-variants/:file",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
+    ];
+  },
   async redirects() {
     return [
       { source: "/", destination: "/vi", permanent: false },

@@ -104,6 +104,7 @@ export const zhTW: Dictionary = {
     allAlbums: "所有相簿",
     lightbox: {
       download: "下載照片",
+      loadError: "無法載入原始照片。",
       copyLink: "複製連結",
       copied: "已複製連結！",
       close: "關閉",

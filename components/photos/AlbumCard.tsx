@@ -1,11 +1,11 @@
-import Image from "next/image";
 import Link from "next/link";
 
-import type { PhotoAlbum } from "@/data/types";
+import { PhotoThumbnail } from "@/components/photos/PhotoThumbnail";
+import type { PhotoAlbumCard } from "@/data/types";
 import { localePath, type Locale } from "@/i18n/config";
 
 interface AlbumCardProps {
-  album: PhotoAlbum;
+  album: PhotoAlbumCard;
   locale: Locale;
   photoCountLabel: string;
   viewAlbumLabel: string;
@@ -19,7 +19,7 @@ export function AlbumCard({
 }: AlbumCardProps) {
   const title = album.title[locale];
   const description = album.description?.[locale];
-  const photoCount = album.photos.length;
+  const photoCount = album.photoCount;
   const albumUrl = localePath(locale, `/photos/${album.slug}`);
 
   // Trích xuất tháng/năm từ album.date (ví dụ: "10/11/2026 - 11/11/2026" -> "11/2026")
@@ -44,12 +44,10 @@ export function AlbumCard({
     >
       {/* Cover image container - sharp corners, pure image */}
       <div className="relative aspect-[16/10] w-full overflow-hidden border border-border bg-surface transition-colors group-hover:border-border-strong rounded-none">
-        <Image
-          src={album.coverImage}
+        <PhotoThumbnail
+          preview={album.coverPreview}
           alt={title}
-          fill
-          unoptimized
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          sizes="(min-width: 1024px) calc((min(100vw, 1160px) - 128px) / 3), (min-width: 640px) calc((100vw - 88px) / 2), calc(100vw - 40px)"
           className="object-cover transition-transform duration-300 group-hover:scale-105 rounded-none"
         />
 
@@ -86,14 +84,12 @@ export function AlbumCard({
           </h3>
         </div>
 
-        {description ? (
-          <p className="mt-1.5 text-sm text-muted leading-relaxed line-clamp-2">
-            {description}
-          </p>
-        ) : null}
+        <div className="mt-1.5 mb-3 min-h-[2lh] text-sm leading-relaxed text-muted">
+          {description ? <p className="line-clamp-2">{description}</p> : null}
+        </div>
 
         {/* Metadata & View Album Action */}
-        <div className="mt-3 pt-2.5 border-t border-border/60 flex items-center justify-between text-xs sm:text-sm text-muted">
+        <div className="mt-auto pt-2.5 border-t border-border/60 flex items-center justify-between text-xs sm:text-sm text-muted">
           <span>
             {displayDate} · {photoCount} {photoCountLabel}
           </span>

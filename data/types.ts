@@ -69,6 +69,18 @@ export interface PhotoExtra {
   dimensions?: string;
 }
 
+export interface PhotoVariant {
+  src: string;
+  width: number;
+}
+
+export interface PhotoPreview {
+  width: number;
+  height: number;
+  blurDataURL: string;
+  variants: PhotoVariant[];
+}
+
 export interface PhotoItem {
   id: string;
   src: string;
@@ -82,6 +94,7 @@ export interface PhotoItem {
   aspectRatio?: "square" | "portrait" | "landscape";
   width?: number;
   height?: number;
+  preview: PhotoPreview;
 }
 
 export interface PhotoPersonCredit {
@@ -111,6 +124,12 @@ export interface PhotoAlbum {
   lens?: string;
   stats?: LocalizedText;
   coverImage: string;
+  coverPreview: PhotoPreview;
   photos: PhotoItem[];
 }
+
+export type PhotoAlbumCard = Pick<
+  PhotoAlbum,
+  "id" | "slug" | "title" | "description" | "category" | "year" | "date" | "coverPreview"
+> & { photoCount: number };
 
