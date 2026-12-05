@@ -162,6 +162,12 @@ npm run translate
 
 ---
 
+## Thêm ảnh vào album
+
+Đặt ảnh gốc trong `public/photos/`, chạy `npm run photos:sync`, rồi kiểm tra album trong `data/source/photos.json`. Chạy `npm run translate` để cập nhật dữ liệu xuất bản và `npm run photos:variants` để tạo WebP cho lưới ảnh và thẻ album.
+
+Đưa `data/photoVariants.json` và các file WebP mới trong `public/photo-variants/` vào cùng commit với dữ liệu ảnh. Build sẽ kiểm tra các bản WebP trước khi biên dịch. Bìa bên trong album và cửa sổ xem chi tiết dùng file gốc.
+
 ## 🚀 Cài đặt và Khởi chạy
 
 ### Yêu cầu môi trường

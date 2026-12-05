@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
+import { PhotoThumbnail } from "@/components/photos/PhotoThumbnail";
 import type { PhotoItem } from "@/data/types";
 import type { Locale } from "@/i18n/config";
 
@@ -25,31 +25,6 @@ interface JustifiedRow {
 }
 
 /**
- * Extracts the accurate aspect ratio (width / height) of a photo item.
- * Uses numerical dimensions if present, falls back to parsing string dimensions or aspect enum.
- */
-function getPhotoAspectRatio(photo: PhotoItem): number {
-  if (photo.width && photo.height && photo.height > 0) {
-    return photo.width / photo.height;
-  }
-
-  if (photo.extra?.dimensions) {
-    const parts = photo.extra.dimensions.split(/[×xX]/);
-    if (parts.length === 2) {
-      const w = parseFloat(parts[0].trim());
-      const h = parseFloat(parts[1].trim());
-      if (w > 0 && h > 0) {
-        return w / h;
-      }
-    }
-  }
-
-  if (photo.aspectRatio === "portrait") return 0.5625; // 9:16
-  if (photo.aspectRatio === "landscape") return 1.6; // ~16:10
-  return 1.0; // square
-}
-
-/**
  * Partitions photos into rows where every row fills 100% of containerWidth,
  * with zero ragged edges or indented columns (Google Photos layout).
  */
@@ -62,7 +37,7 @@ function computeJustifiedRows(
   if (photos.length === 0 || containerWidth <= 0) return [];
 
   const n = photos.length;
-  const aspectRatios = photos.map(getPhotoAspectRatio);
+  const aspectRatios = photos.map(({ preview }) => preview.width / preview.height);
 
   // Dynamic programming to find optimal row breaks (Knuth-Plass justified line breaking)
   const dp = new Array(n + 1).fill(Infinity);
@@ -225,12 +200,11 @@ export function GooglePhotosGrid({
                   }}
                   aria-label={photoTitle}
                 >
-                  <Image
-                    src={photo.src}
+                  <PhotoThumbnail
+                    preview={photo.preview}
                     alt={photoTitle}
-                    fill
-                    unoptimized
-                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                    sizes={`${Math.ceil(item.width)}px`}
+                    photoIndex={item.originalIndex}
                     className="object-cover rounded-none transition-transform duration-300 group-hover:scale-[1.02]"
                   />
 

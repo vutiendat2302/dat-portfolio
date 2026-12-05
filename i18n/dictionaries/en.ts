@@ -104,6 +104,7 @@ export const en: Dictionary = {
     allAlbums: "All albums",
     lightbox: {
       download: "Download",
+      loadError: "The original photo could not be loaded.",
       copyLink: "Copy link",
       copied: "Link copied!",
       close: "Close",
