@@ -88,8 +88,8 @@ export function Hero({ locale, dictionary }: HeroProps) {
                 src="/images/ava1.JPG"
                 alt={`${profile.name[locale]} - ${profile.role[locale]}`}
                 fill
-                priority
-                sizes="(min-width: 1024px) 1024px, (min-width: 640px) 288px, 256px"
+                preload
+                unoptimized
                 className="object-cover object-[90%] transition-transform duration-500 ease-out group-hover:scale-150"
               />
             </div>

@@ -84,14 +84,12 @@ export function AlbumCard({
           </h3>
         </div>
 
-        {description ? (
-          <p className="mt-1.5 text-sm text-muted leading-relaxed line-clamp-2">
-            {description}
-          </p>
-        ) : null}
+        <div className="mt-1.5 mb-3 min-h-[2lh] text-sm leading-relaxed text-muted">
+          {description ? <p className="line-clamp-2">{description}</p> : null}
+        </div>
 
         {/* Metadata & View Album Action */}
-        <div className="mt-3 pt-2.5 border-t border-border/60 flex items-center justify-between text-xs sm:text-sm text-muted">
+        <div className="mt-auto pt-2.5 border-t border-border/60 flex items-center justify-between text-xs sm:text-sm text-muted">
           <span>
             {displayDate} · {photoCount} {photoCountLabel}
           </span>
