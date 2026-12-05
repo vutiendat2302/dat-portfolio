@@ -9,6 +9,7 @@ import { PhotoLightbox } from "@/components/photos/PhotoLightbox";
 import type { PhotoAlbum, PhotoItem } from "@/data/types";
 import { localePath, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/types";
+import { formatMediaCount } from "@/lib/albumMedia";
 
 interface AlbumDetailViewProps {
   album: PhotoAlbum;
@@ -103,10 +104,9 @@ export function AlbumDetailView({
   const albumLocation = album.location?.[locale];
   const albumDate = album.date?.[locale] || album.date?.vi;
   const albumLens = album.lens;
-  const albumStats =
-    album.stats?.[locale] ||
-    album.stats?.vi ||
-    getComputedAlbumStats(album.photos, locale);
+  const mediaCount = formatMediaCount(album.mediaCount, t.mediaCount);
+  const photoDetails = getComputedAlbumStats(album.photos.filter((photo) => !photo.youtubeUrl), locale);
+  const albumStats = [mediaCount, photoDetails].filter(Boolean).join(" · ");
 
   const activePhoto = selection ? album.photos[selection.index] : null;
 
@@ -152,8 +152,8 @@ export function AlbumDetailView({
           fill
           preload
           unoptimized
-          placeholder="blur"
-          blurDataURL={album.coverPreview.blurDataURL}
+          placeholder={album.coverPreview.blurDataURL ? "blur" : "empty"}
+          blurDataURL={album.coverPreview.blurDataURL || undefined}
           className="object-cover rounded-none"
         />
       </div>
@@ -259,7 +259,7 @@ export function AlbumDetailView({
 
               <dt className="text-muted">{t.metaCount}</dt>
               <dd className="text-foreground">
-                {album.photos.length} {t.photoCount}
+                {mediaCount}
               </dd>
 
               {albumStats ? (
@@ -282,6 +282,7 @@ export function AlbumDetailView({
         {album.photos.length > 0 ? (
           <GooglePhotosGrid
             photos={album.photos}
+            playVideoLabel={t.playVideo}
             locale={locale}
             onSelectPhoto={selectPhoto}
           />

@@ -2,6 +2,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import crypto from "node:crypto";
 import matter from "gray-matter";
+import { getPublishedAlbumMedia } from "@/lib/albumMedia";
 // Automatically load environment variables from .env.local or .env if present
 for (const envFile of [".env.local", ".env"]) {
   try {
@@ -235,7 +236,9 @@ interface TranslatedCvPayload {
 
 interface SourcePhotoItem {
   id: string;
-  src: string;
+  src?: string;
+  youtubeUrl?: string;
+  videoFile?: string;
   title: string;
   date: string;
   location: string;
@@ -279,6 +282,7 @@ interface SourcePhotoAlbum {
   description?: string;
   story?: string;
   credits?: SourcePhotoCredits;
+  published?: boolean;
   category: "me" | "everyone";
   year: string;
   date?: string;
@@ -1097,7 +1101,18 @@ async function translateDataFiles() {
     } else {
       console.log(`  ⏳ Translating [data] photos.json...`);
       try {
-        const srcAlbums = JSON.parse(photosRaw) as SourcePhotoAlbum[];
+        const srcAlbums = (JSON.parse(photosRaw) as SourcePhotoAlbum[])
+          .filter((album) => album.published !== false)
+          .map((album) => {
+            const photos = getPublishedAlbumMedia(album.photos, album.slug);
+            const title = album.credits?.title?.trim() || undefined;
+            const photographer = album.credits?.photographer?.name.trim()
+              ? album.credits.photographer : undefined;
+            const model = album.credits?.model?.name.trim() ? album.credits.model : undefined;
+            const credits = title || photographer || model ? { title, photographer, model } : undefined;
+            return { ...album, photos, credits };
+          })
+          .filter((album) => album.photos.length > 0);
         const transPayload = srcAlbums.map((album) => ({
           title: album.title,
           description: album.description,
@@ -1129,14 +1144,14 @@ async function translateDataFiles() {
           })),
         }));
 
-        const enTrans = await translateJsonPayload<TranslatedPhotoAlbum[]>(
+        const enTrans = transPayload.length ? await translateJsonPayload<TranslatedPhotoAlbum[]>(
           transPayload,
           TARGETS.en.jsonPrompt,
-        );
-        const zhTrans = await translateJsonPayload<TranslatedPhotoAlbum[]>(
+        ) : [];
+        const zhTrans = transPayload.length ? await translateJsonPayload<TranslatedPhotoAlbum[]>(
           transPayload,
           TARGETS["zh-TW"].jsonPrompt,
-        );
+        ) : [];
 
         const translated = srcAlbums.map((album, aIdx) => {
           const enAlbum = enTrans?.[aIdx];
@@ -1251,7 +1266,8 @@ async function translateDataFiles() {
               const zhPhoto = zhAlbum?.photos?.[pIdx];
               return {
                 id: p.id,
-                src: p.src,
+                src: p.src || undefined,
+                ...(p.youtubeUrl ? { youtubeUrl: p.youtubeUrl } : {}),
                 title: {
                   vi: p.title,
                   en: enPhoto?.title || p.title,

@@ -287,5 +287,234 @@
     "camera": "Sony ILCE-6400",
     "lens": "E PZ 16-50mm F3.5-5.6 OSS II",
     "stats": "3 ảnh (3 ảnh ngang) · Tối đa 6000px"
+  },
+  {
+    "id": "bavi",
+    "slug": "bavi",
+    "title": "Ba Vì – Đi săn mây, về săn cảm",
+    "description": "Mây không săn được, mưa thì săn được cả hội.",
+    "story": "Ngày 07/11/2026, Duy, T.Đạt, P.Đạt, Trang, Hanh, Nhi và cả hội rủ nhau lên Ba Vì săn mây, tiện thể camping. Kế hoạch nghe rất chill, mỗi tội ông trời không hợp tác. Săn mây thì toàn sương, đến lúc dựng lều nướng đồ ăn thì trời đổ mưa. Chương trình sinh tồn nơi hoang dã :). Kiểm điểm thằng Duy, bao nhiêu ngày đẹp không đi, chọn đúng ngày này. Được cái vẫn có ảnh mang về.",
+    "credits": {
+      "title": "Những nạn nhân của chuyến đi",
+      "photographer": {
+        "name": "Đạt",
+        "role": "Tay máy vượt khó",
+        "note": "Người đã ướt nhưng máy ảnh nhất định không được ướt."
+      },
+      "model": {
+        "name": "Cả hội",
+        "role": "Đội săn mây nghiệp dư",
+        "note": "Không săn được mây nhưng được cái đông vui."
+      }
+    },
+    "category": "everyone",
+    "year": "2026",
+    "date": "07/11/2026",
+    "location": "Ba Vì, Hà Nội",
+    "coverImage": "/photos/everyone/bavi/DAT01157.JPG",
+    "photos": [
+      {
+        "id": "bavi-dat01157",
+        "src": "/photos/everyone/bavi/DAT01157.JPG",
+        "title": "Đủ woa rồi Ba Vì ơiii",
+        "date": "07/11/2026",
+        "location": "Ba Vì, Hà Nội",
+        "exif": {
+          "camera": "Sony ILCE-6400",
+          "lens": "E PZ 16-50mm F3.5-5.6 OSS II",
+          "aperture": "f/5.6",
+          "shutterSpeed": "1/80s",
+          "iso": "6400",
+          "focalLength": "28mm"
+        },
+        "extra": {
+          "dimensions": "6000 × 3376",
+          "software": "ILCE-6400 v2.00"
+        },
+        "aspectRatio": "landscape",
+        "width": 6000,
+        "height": 3376,
+        "story": "Không có mây thì chụp nhau vậy."
+      },
+      {
+        "id": "bavi-dat01160",
+        "src": "/photos/everyone/bavi/DAT01160.JPG",
+        "title": "Ảnh tập thể các nạn nhân",
+        "date": "07/11/2026",
+        "location": "Ba Vì, Hà Nội",
+        "exif": {
+          "camera": "Sony ILCE-6400",
+          "lens": "E PZ 16-50mm F3.5-5.6 OSS II",
+          "aperture": "f/5.6",
+          "shutterSpeed": "1/80s",
+          "iso": "6400",
+          "focalLength": "22mm"
+        },
+        "extra": {
+          "dimensions": "6000 × 3376",
+          "software": "ILCE-6400 v2.00"
+        },
+        "aspectRatio": "landscape",
+        "width": 6000,
+        "height": 3376,
+        "story": "Lưu lại danh sách những người đã tin tưởng vào khả năng chọn ngày đi chơi của Duy."
+      },
+      {
+        "id": "bavi-dat01163",
+        "src": "/photos/everyone/bavi/DAT01163.JPG",
+        "title": "Selfie bằng cả chiều dài cánh tay",
+        "date": "07/11/2026",
+        "location": "Ba Vì, Hà Nội",
+        "exif": {
+          "camera": "Sony ILCE-6400",
+          "lens": "E PZ 16-50mm F3.5-5.6 OSS II",
+          "aperture": "f/5.6",
+          "shutterSpeed": "1/80s",
+          "iso": "2500",
+          "focalLength": "18mm"
+        },
+        "extra": {
+          "dimensions": "3376 × 6000",
+          "software": "ILCE-6400 v2.00"
+        },
+        "aspectRatio": "portrait",
+        "width": 3376,
+        "height": 6000,
+        "story": "Cố nhét cả hội vào một khung hình. Ai nhìn rõ mặt thì chúc mừng, ai không rõ thì chịu nhé."
+      },
+      {
+        "id": "bavi-dat01170",
+        "src": "/photos/everyone/bavi/DAT01170.JPG",
+        "title": "Đợi mây trong sự bất lực",
+        "date": "07/11/2026",
+        "location": "Ba Vì, Hà Nội",
+        "exif": {
+          "camera": "Sony ILCE-6400",
+          "lens": "E PZ 16-50mm F3.5-5.6 OSS II",
+          "aperture": "f/5.6",
+          "shutterSpeed": "1/80s",
+          "iso": "2500",
+          "focalLength": "35mm"
+        },
+        "extra": {
+          "dimensions": "3376 × 6000",
+          "software": "ILCE-6400 v2.00"
+        },
+        "aspectRatio": "portrait",
+        "width": 3376,
+        "height": 6000,
+        "story": "Khoanh tay đứng suy ngẫm xem tại sao mình lại có mặt ở Ba Vì vào cái ngày thời tiết như này."
+      },
+      {
+        "id": "bavi-dat01223",
+        "src": "/photos/everyone/bavi/DAT01223.JPG",
+        "title": "Khu tái định cư giữa rừng",
+        "date": "07/11/2026",
+        "location": "Ba Vì, Hà Nội",
+        "exif": {
+          "camera": "Sony ILCE-6400",
+          "lens": "E PZ 16-50mm F3.5-5.6 OSS II",
+          "aperture": "f/5.6",
+          "shutterSpeed": "1/100s",
+          "iso": "250",
+          "focalLength": "39mm"
+        },
+        "extra": {
+          "dimensions": "6000 × 3376",
+          "software": "ILCE-6400 v2.00"
+        },
+        "aspectRatio": "landscape",
+        "width": 6000,
+        "height": 3376,
+        "story": "May mà có cái bạt."
+      },
+      {
+        "id": "bavi-dat01224",
+        "src": "/photos/everyone/bavi/DAT01224.JPG",
+        "title": "Ba Vì bật chế độ ẩn danh",
+        "date": "07/11/2026",
+        "location": "Ba Vì, Hà Nội",
+        "exif": {
+          "camera": "Sony ILCE-6400",
+          "lens": "E PZ 16-50mm F3.5-5.6 OSS II",
+          "aperture": "f/5.6",
+          "shutterSpeed": "1/100s",
+          "iso": "250",
+          "focalLength": "39mm"
+        },
+        "extra": {
+          "dimensions": "6000 × 3376",
+          "software": "ILCE-6400 v2.00"
+        },
+        "aspectRatio": "landscape",
+        "width": 6000,
+        "height": 3376,
+        "story": "Mây đâu không thấy, sương thì đầy. Thôi cứ tự an ủi là đang đứng trong mây đi."
+      },
+      {
+        "id": "bavi-dat01231",
+        "src": "/photos/everyone/bavi/DAT01231.JPG",
+        "title": "Tia hy vọng cuối cùng",
+        "date": "07/11/2026",
+        "location": "Ba Vì, Hà Nội",
+        "exif": {
+          "camera": "Sony ILCE-6400",
+          "lens": "E PZ 16-50mm F3.5-5.6 OSS II",
+          "aperture": "f/5",
+          "shutterSpeed": "1/100s",
+          "iso": "250",
+          "focalLength": "31mm"
+        },
+        "extra": {
+          "dimensions": "6000 × 3376",
+          "software": "ILCE-6400 v2.00"
+        },
+        "aspectRatio": "landscape",
+        "width": 6000,
+        "height": 3376
+      },
+      {
+        "id": "bavi-dat01237",
+        "src": "/photos/everyone/bavi/DAT01237.JPG",
+        "title": "Cuối cùng cũng có cái thành công",
+        "date": "07/11/2026",
+        "location": "Ba Vì, Hà Nội",
+        "exif": {
+          "camera": "Sony ILCE-6400",
+          "lens": "E PZ 16-50mm F3.5-5.6 OSS II",
+          "aperture": "f/5.6",
+          "shutterSpeed": "1/100s",
+          "iso": "800",
+          "focalLength": "19mm"
+        },
+        "extra": {
+          "dimensions": "6000 × 3376",
+          "software": "ILCE-6400 v2.00"
+        },
+        "aspectRatio": "landscape",
+        "width": 6000,
+        "height": 3376
+      },
+      {
+        "id": "bavi-video",
+        "videoFile": "/photos/everyone/bavi/video.mp4",
+        "youtubeUrl": "https://youtu.be/nCxkGse9Uy4",
+        "story": "Tổng hợp những diễn biến chính của chuyến đi từ săn mây đến trú mưa, nhóm bếp và tìm cách sinh tồn. Video mang tính chất lưu niệm.",
+        "tags": [
+          "Ba Vì",
+          "săn mây hụt",
+          "cắm trại",
+          "sinh tồn",
+          "tại Duy"
+        ],
+        "title": "Ba Vì 2026",
+        "date": "",
+        "location": "Ba Vì, Hà Nội"
+      }
+    ],
+    "camera": "Sony ILCE-6400",
+    "lens": "E PZ 16-50mm F3.5-5.6 OSS II",
+    "stats": "8 ảnh · 1 video (2 ảnh dọc, 6 ảnh ngang) · Tối đa 6000px",
+    "published": true
   }
 ]

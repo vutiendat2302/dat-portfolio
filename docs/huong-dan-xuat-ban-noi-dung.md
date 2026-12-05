@@ -14,11 +14,48 @@ Viết nội dung gốc bằng tiếng Việt. Album lấy dữ liệu từ `dat
 
 Mở [`data/source/photos.json`](../data/source/photos.json) để xem album vừa đồng bộ. Album mới lấy tiêu đề và slug từ tên thư mục, chọn ảnh đầu tiên theo thứ tự tên tệp làm bìa và lấy ngày chụp, máy, ống kính từ EXIF khi có. Có thể sửa `title`, `description`, `story`, `location`, `credits`, đổi `coverImage` hoặc sắp lại mảng `photos`. Đường dẫn ảnh trong dữ liệu bắt đầu bằng `/photos/`.
 
+Mẫu các trường biên tập ở cấp album được tạo sẵn theo cấu trúc sau:
+
+```json
+{
+  "title": "",
+  "description": "",
+  "story": "",
+  "date": "",
+  "location": "",
+  "coverImage": "",
+  "credits": {
+    "title": "",
+    "photographer": { "name": "", "role": "", "note": "" },
+    "model": { "name": "", "role": "", "note": "" }
+  }
+}
+```
+
 - Khi thêm ảnh vào một thư mục đã dùng, script ưu tiên album cùng nhóm đã chứa ảnh từ thư mục đó. Chẳng hạn, `everyone/hazy/` tiếp tục thuộc album `ha-noi-mua-dong`. Với thư mục chưa có ảnh trong dữ liệu, ID hoặc slug trùng tên thư mục cũng có thể gắn thư mục với một album có sẵn.
 - Ảnh đã khai báo được nhận diện bằng `src` và giữ album hiện tại. Nếu lịch sử dữ liệu khiến nhiều album cùng nhận ảnh từ một thư mục, script sẽ liệt kê các album và dừng. Hãy đối chiếu `photos` của các album đó trước khi chạy lại.
 - Ảnh đặt trực tiếp dưới `me/` hoặc `everyone/` vào album mặc định của nhóm. Dùng thư mục con riêng khi muốn tạo album riêng.
 
-### 3. Dịch và tạo ảnh hiển thị
+### 3. Thêm video YouTube
+
+Đặt file MP4, MOV, WebM hoặc video thuộc định dạng hỗ trợ trong thư mục album rồi chạy `npm run exif`. Script tạo mục trong `photos` và dùng `videoFile` để nhận diện khi chạy lại. Git bỏ qua file video local theo `.gitignore`. Có thể thêm mục bằng tay nếu đã có link YouTube, khi đó bỏ trường `videoFile`.
+
+```json
+{
+  "id": "ten-album-video",
+  "videoFile": "/photos/everyone/ten-album/video.mp4",
+  "youtubeUrl": "",
+  "title": "Hậu trường buổi chụp",
+  "date": "",
+  "location": "",
+  "story": "",
+  "tags": []
+}
+```
+
+Dán link YouTube vào `youtubeUrl`. Hỗ trợ video thường, Shorts, link rút gọn và video Unlisted có bật quyền nhúng. Lưới dùng thumbnail YouTube. Nếu muốn dùng thumbnail riêng, thêm `src` trỏ tới một ảnh local. Video mở trong lightbox và được đếm riêng với ảnh. Mục còn trống `youtubeUrl` chưa xuất hiện trên web. Để giữ toàn bộ album ở dạng nháp, đặt `"published": false` ở cấp album rồi đổi thành `true` khi sẵn sàng xuất bản.
+
+### 4. Dịch và tạo ảnh hiển thị
 
 Sau khi sửa dữ liệu nguồn, chạy theo thứ tự sau. Lệnh dịch dùng khóa Gemini như mô tả ở mục dịch tự động trong [README](../README.md).
 
@@ -28,7 +65,7 @@ npm run photos:variants
 npm run photos:variants -- --check
 ```
 
-Kiểm tra `data/translations/photos.json` đã có album mới và số ảnh khớp với bản nguồn. Mở `/vi/photos`, chọn đúng nhóm rồi vào `/vi/photos/<slug-album>`. Kiểm tra crop ảnh bìa, lưới trên mobile, thứ tự ảnh và thao tác mở hoặc zoom ảnh. Lưới và thẻ album dùng WebP. Bìa trong album và ảnh xem toàn màn hình dùng file gốc.
+Kiểm tra `data/translations/photos.json` đã có album mới và số ảnh, số video khớp với các mục đã sẵn sàng xuất bản. Mở `/vi/photos`, chọn đúng nhóm rồi vào `/vi/photos/<slug-album>`. Kiểm tra ảnh bìa, lưới trên mobile, bộ đếm, thứ tự các mục và thao tác chuyển giữa ảnh và video.
 
 Đưa ảnh gốc, JSON nguồn và bản dịch, `data/photoVariants.json` và các file WebP mới trong `public/photo-variants/` vào cùng commit. Nếu build báo WebP thiếu hoặc cũ sau khi cập nhật ảnh, tạo lại bằng `npm run photos:variants`.
 

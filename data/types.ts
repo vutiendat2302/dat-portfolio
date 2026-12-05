@@ -84,6 +84,7 @@ export interface PhotoPreview {
 export interface PhotoItem {
   id: string;
   src: string;
+  youtubeUrl?: string;
   title: LocalizedText;
   date: string;
   location: LocalizedText;
@@ -109,6 +110,11 @@ export interface PhotoCredits {
   model?: PhotoPersonCredit;
 }
 
+export interface AlbumMediaCount {
+  photos: number;
+  videos: number;
+}
+
 export interface PhotoAlbum {
   id: string;
   slug: string;
@@ -125,11 +131,12 @@ export interface PhotoAlbum {
   stats?: LocalizedText;
   coverImage: string;
   coverPreview: PhotoPreview;
+  mediaCount: AlbumMediaCount;
   photos: PhotoItem[];
 }
 
 export type PhotoAlbumCard = Pick<
   PhotoAlbum,
-  "id" | "slug" | "title" | "description" | "category" | "year" | "date" | "coverPreview"
-> & { photoCount: number };
+  "id" | "slug" | "title" | "description" | "category" | "year" | "date" | "coverPreview" | "mediaCount"
+>;
 

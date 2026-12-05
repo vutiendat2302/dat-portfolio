@@ -9,8 +9,8 @@
     },
     "description": {
       "vi": "Đẹp trai thì đăng, album lưu giữ những lúc trông cũng ra gì và này nọ.",
-      "en": "Post when looking good, an album capturing moments that actually turn out quite decent.",
-      "zh-TW": "帥氣就發佈，這本相簿記錄著看起來還算神氣的時刻。"
+      "en": "Post when looking good; an album capturing moments when things actually turned out quite decent.",
+      "zh-TW": "帥氣就發佈，記錄自己看起來也挺像那麼一回事的時刻。"
     },
     "category": "me",
     "year": "2026",
@@ -29,7 +29,7 @@
     "stats": {
       "vi": "1 ảnh (1 ảnh ngang) · Tối đa 1048px",
       "en": "1 photo (1 landscape) · Max 1048px",
-      "zh-TW": "1 張照片（1 張橫幅照片） · 最高 1048px"
+      "zh-TW": "1 張照片（1 張橫幅）· 最高 1048px"
     },
     "coverImage": "/photos/me/DAT00907.JPG",
     "photos": [
@@ -49,8 +49,8 @@
         },
         "story": {
           "vi": "Một buổi chiều lang thang góc phố sau giờ làm việc, tận hưởng nhịp sống chậm lại.",
-          "en": "An afternoon wandering around the street corner after work, enjoying the slower pace of life.",
-          "zh-TW": "下班後在街角漫步的一個下午，享受放慢的生活節奏。"
+          "en": "An afternoon wandering around a street corner after work, enjoying the slowed-down pace of life.",
+          "zh-TW": "下班後漫步街角的一個下午，享受放慢的節奏。"
         },
         "extra": {
           "dimensions": "1048 × 590",
@@ -85,23 +85,23 @@
     "title": {
       "vi": "Mùa đông Hà Nội",
       "en": "Hanoi Winter",
-      "zh-TW": "河內之冬"
+      "zh-TW": "河內的冬天"
     },
     "description": {
       "vi": "Hà Nội vào mùa se lạnh, trời hơi âm u.",
-      "en": "Hanoi entering the chilly season with slightly overcast skies.",
+      "en": "Hanoi entering the chilly season with a slightly overcast sky.",
       "zh-TW": "河內進入微涼的季節，天空有些陰暗。"
     },
     "story": {
       "vi": "Ngày 10/11/2026, sau nhiều lần hẹn rồi lại thôi, cuối cùng cũng có bộ ảnh đầu tiên cho vào album. Trốn làm để đi chụp ảnh :), trời Hà Nội hơi lạnh, ảnh thì hơi nhiều, còn photographer thì vẫn đang học việc. Cảm ơn mẫu ảnh Hazy đã kiên nhẫn hợp tác với một tay máy còn non nghề. Phải công nhận là hôm nay mẫu quá beautiful đi! 📸",
-      "en": "November 10, 2026, after many postponed plans, finally captured the first photo set for the album. Skipped work to go take photos :), Hanoi's weather is a bit chilly, there are quite a lot of photos, and the photographer is still an apprentice. Special thanks to model Hazy for patiently cooperating with such an inexperienced shutterbug. Gotta admit, the model looks gorgeous today! 📸",
-      "zh-TW": "2026年11月10日，經過多次約定又取消後，終於有了第一套放進相簿的照片。翹班去拍照 :)，河內的天氣微冷，照片有點多，而攝影師還在學習中。感謝模特兒 Hazy 耐心配合一個經驗尚淺的攝影師。不得不承認今天模特兒太漂亮了！ 📸"
+      "en": "November 10, 2026. After multiple rescheduled plans, we finally managed to shoot the first photo set for the album. Skipped work to go take photos :), Hanoi was a bit cold, there were a bit too many photos, and the photographer was still an apprentice. Thank you to our model Hazy for patiently cooperating with such an amateur shooter. Gotta admit, the model was too beautiful today! 📸",
+      "zh-TW": "2026年11月10日，經過多次約定又取消後，終於有了第一組放進相簿的照片。翹班去拍照 :)，河內的天氣有點冷，照片有點多，而攝影師還在實習中。感謝模特兒 Hazy 耐心配合一個菜鳥攝影師。必須承認今天的模特兒超級 beautiful！📸"
     },
     "credits": {
       "title": {
         "vi": "Người bấm, người xinh",
         "en": "The Shooter and the Beauty",
-        "zh-TW": "按快門的人，美麗的人"
+        "zh-TW": "掌鏡者與漂亮的人"
       },
       "photographer": {
         "name": "Đạt",
@@ -112,8 +112,8 @@
         },
         "note": {
           "vi": "Bấm máy bằng tất cả sự tự tin.",
-          "en": "Triggering the shutter with absolute confidence.",
-          "zh-TW": "帶著滿滿的自信按下快門。"
+          "en": "Shooting with absolute confidence.",
+          "zh-TW": "帶著滿滿的自信按快門。"
         }
       },
       "model": {
@@ -125,7 +125,7 @@
         },
         "note": {
           "vi": "Chỉ cần đứng vào khung hình là đủ.",
-          "en": "Just standing in the frame is enough.",
+          "en": "Just need to step into the frame and that's enough.",
           "zh-TW": "只要站在畫面裡就夠了。"
         }
       }
@@ -147,7 +147,7 @@
     "stats": {
       "vi": "6 ảnh (3 ảnh dọc, 2 ảnh ngang, 1 ảnh vuông) · Tối đa 6000px",
       "en": "6 photos (3 portraits, 2 landscapes, 1 square) · Max 6000px",
-      "zh-TW": "6 張照片（3 張直幅照片、2 張橫幅照片、1 張方形照片） · 最高 6000px"
+      "zh-TW": "6 張照片（3 張直幅、2 張橫幅、1 張方形）· 最高 6000px"
     },
     "coverImage": "/photos/everyone/hazy/anh.JPG",
     "photos": [
@@ -240,8 +240,8 @@
         "src": "/photos/everyone/hazy/anh2.png",
         "title": {
           "vi": "Đứng yên cho đẹp",
-          "en": "Strike a Pose",
-          "zh-TW": "站好別動就很美"
+          "en": "Stand Still and Look Good",
+          "zh-TW": "站著別動就很美"
         },
         "date": "11/11/2026",
         "location": {
@@ -307,7 +307,7 @@
         "title": {
           "vi": "Sao lại có 2 bó hoa ?",
           "en": "Why Are There Two Bouquets?",
-          "zh-TW": "為什麼會有 2 束花？"
+          "zh-TW": "怎麼會有兩束花？"
         },
         "date": "11/11/2026",
         "location": {
@@ -339,8 +339,8 @@
         "src": "/photos/everyone/hazy/Hoa giấy.jpeg",
         "title": {
           "vi": "Hoa giấy",
-          "en": "Bougainvillea",
-          "zh-TW": "九重葛"
+          "en": "Paper Flower",
+          "zh-TW": "紙花"
         },
         "date": "10/11/2026",
         "location": {
@@ -383,24 +383,24 @@
     "slug": "thang",
     "title": {
       "vi": "Bản cập nhật tuổi mới",
-      "en": "New Age Update",
+      "en": "Age Upgrade Release",
       "zh-TW": "新歲數版本更新"
     },
     "description": {
       "vi": "Chính thức nâng cấp thêm một tuổi. Chúc mừng sinh nhật bạn.",
-      "en": "Officially upgrading to a new age. Happy birthday to you.",
-      "zh-TW": "正式升級又大了一歲。祝你生日快樂。"
+      "en": "Officially upgraded by one more year. Happy birthday to you.",
+      "zh-TW": "正式升級大一歲。祝你生日快樂。"
     },
     "story": {
       "vi": "Ngày 05/12/2026, nhóm Đoàn viên gương mẫu tổ chức buổi gặp mặt, kết hợp chúc mừng sinh nhật muộn bạn Thắng (02/12/2026).  Tỷ lệ tham dự đạt 75% (3/4 thành viên). Nội dung chính: chúc mừng sinh nhật Thắng, cập nhật tình hình công việc của các thành viên, nghe bạn Quỳnh than về trường Dược, sau đó nghe bạn Quỳnh than về mọi thứ. Tranh thủ ghi lại vài khoảnh khắc làm minh chứng nhóm vẫn còn hoạt động. Chúc bạn Thắng tuổi mới nhiều tiền, bớt báo và sớm thoát ế. Buổi gặp bắt đầu lúc 20h00 và kết thúc vào lúc 22h30.",
-      "en": "December 5, 2026, the exemplary youth union group held a meetup combined with a belated birthday celebration for Thang (December 2, 2026). Attendance rate reached 75% (3/4 members). Main agenda: celebrating Thang's birthday, updating work statuses among members, listening to Quynh complain about Pharmacy school, and then listening to Quynh complain about everything else. Took the opportunity to capture a few moments as proof that the group is still active. Wishing Thang a prosperous new year, fewer troubles, and a quick exit from being single. The meetup started at 20:00 and ended at 22:30.",
-      "zh-TW": "2026年12月05日，「模範團員」小組舉辦了聚會，順便為阿勝（2026年12月02日）慶祝遲來的生日。出席率達到 75%（3/4 名成員）。主要內容：為阿勝慶祝生日、更新成員們的工作近況、聽瓊抱怨藥學系，接著聽瓊抱怨所有事情。順便捕捉了幾個瞬間，作為小組仍在運作的證明。祝阿勝新的一歲賺大錢、少闖禍並早日脫單。聚會於 20:00 開始，22:30 結束。"
+      "en": "December 5, 2026. The Exemplary Youth Union group organized a meetup combined with a belated birthday celebration for Thang (December 2, 2026). Attendance rate reached 75% (3/4 members). Main agenda: celebrating Thang's birthday, updating work statuses among members, listening to Quynh complain about Pharmacy school, and then listening to Quynh complain about everything else. Managed to capture a few moments as proof that the group is still active. Wishing Thang a new age with lots of money, fewer troubles, and escaping singlehood soon. The meetup started at 20:00 and ended at 22:30.",
+      "zh-TW": "2026年12月5日，「模範共青團員」小組舉辦聚會，順便為阿勝（2026年12月2日）慶祝遲來的生日。出席率達 75%（3/4 名成員）。主要內容：祝阿勝生日快樂、更新各成員的工作近況、聽小瓊抱怨藥學系，接著聽小瓊抱怨所有事情。趁機記錄幾個瞬間，證明小組還在運作。祝阿勝新的一歲賺大錢、少闖禍並早日脫單。聚會於 20:00 開始，22:30 結束。"
     },
     "credits": {
       "title": {
         "vi": "Người chụp thì đẹp zai còn Thắng thì cầm bánh",
-        "en": "The Handsome Photographer and Thang Holding the Cake",
-        "zh-TW": "拍照的人很帥，而阿勝拿著蛋糕"
+        "en": "The Photographer is Handsome and Thang Holds the Cake",
+        "zh-TW": "拍照的人很帥而阿勝拿著蛋糕"
       },
       "photographer": {
         "name": "Đạt",
@@ -411,8 +411,8 @@
         },
         "note": {
           "vi": "Máy ảnh xịn, còn mẫu thì hên xui.",
-          "en": "High-end camera, while the model performance is subject to luck.",
-          "zh-TW": "相機很高級，模特兒就碰運氣了。"
+          "en": "High-end camera, but model quality is hit-or-miss.",
+          "zh-TW": "相機很好，模特兒就碰運氣了。"
         }
       },
       "model": {
@@ -424,7 +424,7 @@
         },
         "note": {
           "vi": "Thêm một tuổi, độ trưởng thành đang chờ cập nhật.",
-          "en": "One year older, maturity level pending update.",
+          "en": "Another year older, maturity level pending update.",
           "zh-TW": "又大了一歲，成熟度正在等待更新。"
         }
       }
@@ -446,7 +446,7 @@
     "stats": {
       "vi": "3 ảnh (3 ảnh ngang) · Tối đa 6000px",
       "en": "3 photos (3 landscapes) · Max 6000px",
-      "zh-TW": "3 張照片（3 張橫幅照片） · 最高 6000px"
+      "zh-TW": "3 張照片（3 張橫幅）· 最高 6000px"
     },
     "coverImage": "/photos/everyone/thang/DAT01586.JPG",
     "photos": [
@@ -456,7 +456,7 @@
         "title": {
           "vi": "Phiên bản chưa hoàn thiện",
           "en": "Unfinished Version",
-          "zh-TW": "未完成的版本"
+          "zh-TW": "尚未完成的版本"
         },
         "date": "05/12/2026",
         "location": {
@@ -491,7 +491,7 @@
         "src": "/photos/everyone/thang/DAT01589.JPG",
         "title": {
           "vi": "Thắng và hành trình lão hóa",
-          "en": "Thang and the Aging Process",
+          "en": "Thang and the Aging Journey",
           "zh-TW": "阿勝與老化之旅"
         },
         "date": "05/12/2026",
@@ -557,6 +557,415 @@
         "aspectRatio": "landscape",
         "width": 6000,
         "height": 3376
+      }
+    ]
+  },
+  {
+    "id": "bavi",
+    "slug": "bavi",
+    "title": {
+      "vi": "Ba Vì – Đi săn mây, về săn cảm",
+      "en": "Ba Vi – Cloud Hunting, Rain Gathering",
+      "zh-TW": "巴維 – 去追雲，結果追到滿肚子情緒"
+    },
+    "description": {
+      "vi": "Mây không săn được, mưa thì săn được cả hội.",
+      "en": "Failed to hunt for clouds, but successfully gathered the whole crew for the rain.",
+      "zh-TW": "雲沒追到，雨倒是把大家追得落荒而逃。"
+    },
+    "story": {
+      "vi": "Ngày 07/11/2026, Duy, T.Đạt, P.Đạt, Trang, Hanh, Nhi và cả hội rủ nhau lên Ba Vì săn mây, tiện thể camping. Kế hoạch nghe rất chill, mỗi tội ông trời không hợp tác. Săn mây thì toàn sương, đến lúc dựng lều nướng đồ ăn thì trời đổ mưa. Chương trình sinh tồn nơi hoang dã :). Kiểm điểm thằng Duy, bao nhiêu ngày đẹp không đi, chọn đúng ngày này. Được cái vẫn có ảnh mang về.",
+      "en": "November 7, 2026. Duy, T.Dat, P.Dat, Trang, Hanh, Nhi and the whole crew went up to Ba Vi to hunt for clouds and incidentally go camping. The plan sounded very chill, except Mother Nature refused to cooperate. Cloud hunting turned into pure fog, and just as we set up tents and grilled food, it started pouring rain. A wild survival reality show :). Blaming Duy for this: out of all the nice days, he chose this exact one. At least we still got some photos out of it.",
+      "zh-TW": "2026年11月7日，Duy、T.Đạt、P.Đạt、Trang、Hanh、Nhi 和大家相約去巴維追雲，順便露營。計畫聽起來很 chill，只可惜老天爺不配合。追雲變成滿山濃霧，到了搭帳篷烤肉時天空開始下雨。荒野求生節目 :)。檢討 Duy 先生，那麼多好日子不挑，偏偏選這一天。好在還是有照片可以帶回家。"
+    },
+    "credits": {
+      "title": {
+        "vi": "Những nạn nhân của chuyến đi",
+        "en": "Victims of the Trip",
+        "zh-TW": "此行的受害者們"
+      },
+      "photographer": {
+        "name": "Đạt",
+        "role": {
+          "vi": "Tay máy vượt khó",
+          "en": "All-Weather Photographer",
+          "zh-TW": "克難攝影師"
+        },
+        "note": {
+          "vi": "Người đã ướt nhưng máy ảnh nhất định không được ướt.",
+          "en": "The person got soaked, but the camera definitely must stay dry.",
+          "zh-TW": "人可以濕，但相機絕對不能濕。"
+        }
+      },
+      "model": {
+        "name": "Cả hội",
+        "role": {
+          "vi": "Đội săn mây nghiệp dư",
+          "en": "Amateur Cloud Hunters",
+          "zh-TW": "業餘追雲小隊"
+        },
+        "note": {
+          "vi": "Không săn được mây nhưng được cái đông vui.",
+          "en": "Didn't get clouds, but at least there were plenty of us.",
+          "zh-TW": "沒追到雲，但勝在人多熱鬧。"
+        }
+      }
+    },
+    "category": "everyone",
+    "year": "2026",
+    "date": {
+      "vi": "07/11/2026",
+      "en": "07/11/2026",
+      "zh-TW": "07/11/2026"
+    },
+    "location": {
+      "vi": "Ba Vì, Hà Nội",
+      "en": "Ba Vi, Hanoi",
+      "zh-TW": "河內巴維"
+    },
+    "camera": "Sony ILCE-6400",
+    "lens": "E PZ 16-50mm F3.5-5.6 OSS II",
+    "stats": {
+      "vi": "8 ảnh · 1 video (2 ảnh dọc, 6 ảnh ngang) · Tối đa 6000px",
+      "en": "8 photos · 1 video (2 portraits, 6 landscapes) · Max 6000px",
+      "zh-TW": "8 張照片 · 1 部影片（2 張直幅、6 張橫幅）· 最高 6000px"
+    },
+    "coverImage": "/photos/everyone/bavi/DAT01157.JPG",
+    "photos": [
+      {
+        "id": "bavi-dat01157",
+        "src": "/photos/everyone/bavi/DAT01157.JPG",
+        "title": {
+          "vi": "Đủ woa rồi Ba Vì ơiii",
+          "en": "Ready for Ba Vi, Let's Goooo",
+          "zh-TW": "巴維，我們來啦"
+        },
+        "date": "07/11/2026",
+        "location": {
+          "vi": "Ba Vì, Hà Nội",
+          "en": "Ba Vi, Hanoi",
+          "zh-TW": "河內巴維"
+        },
+        "story": {
+          "vi": "Không có mây thì chụp nhau vậy.",
+          "en": "No clouds, so we took pictures of each other instead.",
+          "zh-TW": "沒有雲就互相拍拍囉。"
+        },
+        "exif": {
+          "camera": "Sony ILCE-6400",
+          "lens": "E PZ 16-50mm F3.5-5.6 OSS II",
+          "aperture": "f/5.6",
+          "shutterSpeed": "1/80s",
+          "iso": "6400",
+          "focalLength": "28mm"
+        },
+        "extra": {
+          "dimensions": "6000 × 3376",
+          "software": "ILCE-6400 v2.00"
+        },
+        "tags": [],
+        "aspectRatio": "landscape",
+        "width": 6000,
+        "height": 3376
+      },
+      {
+        "id": "bavi-dat01160",
+        "src": "/photos/everyone/bavi/DAT01160.JPG",
+        "title": {
+          "vi": "Ảnh tập thể các nạn nhân",
+          "en": "Group Photo of the Victims",
+          "zh-TW": "受害者大合照"
+        },
+        "date": "07/11/2026",
+        "location": {
+          "vi": "Ba Vì, Hà Nội",
+          "en": "Ba Vi, Hanoi",
+          "zh-TW": "河內巴維"
+        },
+        "story": {
+          "vi": "Lưu lại danh sách những người đã tin tưởng vào khả năng chọn ngày đi chơi của Duy.",
+          "en": "Recording the list of people who trusted Duy's ability to pick a date for a trip.",
+          "zh-TW": "記錄那些信任 Duy 挑選出遊日期能力的人的名單。"
+        },
+        "exif": {
+          "camera": "Sony ILCE-6400",
+          "lens": "E PZ 16-50mm F3.5-5.6 OSS II",
+          "aperture": "f/5.6",
+          "shutterSpeed": "1/80s",
+          "iso": "6400",
+          "focalLength": "22mm"
+        },
+        "extra": {
+          "dimensions": "6000 × 3376",
+          "software": "ILCE-6400 v2.00"
+        },
+        "tags": [],
+        "aspectRatio": "landscape",
+        "width": 6000,
+        "height": 3376
+      },
+      {
+        "id": "bavi-dat01163",
+        "src": "/photos/everyone/bavi/DAT01163.JPG",
+        "title": {
+          "vi": "Selfie bằng cả chiều dài cánh tay",
+          "en": "Max Arm-Length Selfie",
+          "zh-TW": "用盡手臂極限的自拍"
+        },
+        "date": "07/11/2026",
+        "location": {
+          "vi": "Ba Vì, Hà Nội",
+          "en": "Ba Vi, Hanoi",
+          "zh-TW": "河內巴維"
+        },
+        "story": {
+          "vi": "Cố nhét cả hội vào một khung hình. Ai nhìn rõ mặt thì chúc mừng, ai không rõ thì chịu nhé.",
+          "en": "Trying to cram the whole gang into one frame. Congrats to those whose faces are clear, tough luck to the rest.",
+          "zh-TW": "努力把大家塞進同一個畫面裡。看得清臉的恭喜，看不清的就沒辦法囉。"
+        },
+        "exif": {
+          "camera": "Sony ILCE-6400",
+          "lens": "E PZ 16-50mm F3.5-5.6 OSS II",
+          "aperture": "f/5.6",
+          "shutterSpeed": "1/80s",
+          "iso": "2500",
+          "focalLength": "18mm"
+        },
+        "extra": {
+          "dimensions": "3376 × 6000",
+          "software": "ILCE-6400 v2.00"
+        },
+        "tags": [],
+        "aspectRatio": "portrait",
+        "width": 3376,
+        "height": 6000
+      },
+      {
+        "id": "bavi-dat01170",
+        "src": "/photos/everyone/bavi/DAT01170.JPG",
+        "title": {
+          "vi": "Đợi mây trong sự bất lực",
+          "en": "Waiting for Clouds in Despair",
+          "zh-TW": "在無奈中等待雲"
+        },
+        "date": "07/11/2026",
+        "location": {
+          "vi": "Ba Vì, Hà Nội",
+          "en": "Ba Vi, Hanoi",
+          "zh-TW": "河內巴維"
+        },
+        "story": {
+          "vi": "Khoanh tay đứng suy ngẫm xem tại sao mình lại có mặt ở Ba Vì vào cái ngày thời tiết như này.",
+          "en": "Standing with folded arms, contemplating why we are present in Ba Vi on such a weather day.",
+          "zh-TW": "抱胸沉思為什麼自己會在這種天氣出現在巴維。"
+        },
+        "exif": {
+          "camera": "Sony ILCE-6400",
+          "lens": "E PZ 16-50mm F3.5-5.6 OSS II",
+          "aperture": "f/5.6",
+          "shutterSpeed": "1/80s",
+          "iso": "2500",
+          "focalLength": "35mm"
+        },
+        "extra": {
+          "dimensions": "3376 × 6000",
+          "software": "ILCE-6400 v2.00"
+        },
+        "tags": [],
+        "aspectRatio": "portrait",
+        "width": 3376,
+        "height": 6000
+      },
+      {
+        "id": "bavi-dat01223",
+        "src": "/photos/everyone/bavi/DAT01223.JPG",
+        "title": {
+          "vi": "Khu tái định cư giữa rừng",
+          "en": "Resettlement Area in the Woods",
+          "zh-TW": "森林中的難民營"
+        },
+        "date": "07/11/2026",
+        "location": {
+          "vi": "Ba Vì, Hà Nội",
+          "en": "Ba Vi, Hanoi",
+          "zh-TW": "河內巴維"
+        },
+        "story": {
+          "vi": "May mà có cái bạt.",
+          "en": "Thank goodness for the tarp.",
+          "zh-TW": "還好有這塊帆布。"
+        },
+        "exif": {
+          "camera": "Sony ILCE-6400",
+          "lens": "E PZ 16-50mm F3.5-5.6 OSS II",
+          "aperture": "f/5.6",
+          "shutterSpeed": "1/100s",
+          "iso": "250",
+          "focalLength": "39mm"
+        },
+        "extra": {
+          "dimensions": "6000 × 3376",
+          "software": "ILCE-6400 v2.00"
+        },
+        "tags": [],
+        "aspectRatio": "landscape",
+        "width": 6000,
+        "height": 3376
+      },
+      {
+        "id": "bavi-dat01224",
+        "src": "/photos/everyone/bavi/DAT01224.JPG",
+        "title": {
+          "vi": "Ba Vì bật chế độ ẩn danh",
+          "en": "Ba Vi Enabled Incognito Mode",
+          "zh-TW": "巴維開啟隱身模式"
+        },
+        "date": "07/11/2026",
+        "location": {
+          "vi": "Ba Vì, Hà Nội",
+          "en": "Ba Vi, Hanoi",
+          "zh-TW": "河內巴維"
+        },
+        "story": {
+          "vi": "Mây đâu không thấy, sương thì đầy. Thôi cứ tự an ủi là đang đứng trong mây đi.",
+          "en": "No clouds in sight, just thick fog. Let's just comfort ourselves by pretending we are standing inside a cloud.",
+          "zh-TW": "雲在哪裡看不到，霧倒是一大堆。算了，就自我安慰說自己正站在雲海裡吧。"
+        },
+        "exif": {
+          "camera": "Sony ILCE-6400",
+          "lens": "E PZ 16-50mm F3.5-5.6 OSS II",
+          "aperture": "f/5.6",
+          "shutterSpeed": "1/100s",
+          "iso": "250",
+          "focalLength": "39mm"
+        },
+        "extra": {
+          "dimensions": "6000 × 3376",
+          "software": "ILCE-6400 v2.00"
+        },
+        "tags": [],
+        "aspectRatio": "landscape",
+        "width": 6000,
+        "height": 3376
+      },
+      {
+        "id": "bavi-dat01231",
+        "src": "/photos/everyone/bavi/DAT01231.JPG",
+        "title": {
+          "vi": "Tia hy vọng cuối cùng",
+          "en": "Last Ray of Hope",
+          "zh-TW": "最後一線希望"
+        },
+        "date": "07/11/2026",
+        "location": {
+          "vi": "Ba Vì, Hà Nội",
+          "en": "Ba Vi, Hanoi",
+          "zh-TW": "河內巴維"
+        },
+        "story": {
+          "vi": "",
+          "en": "",
+          "zh-TW": ""
+        },
+        "exif": {
+          "camera": "Sony ILCE-6400",
+          "lens": "E PZ 16-50mm F3.5-5.6 OSS II",
+          "aperture": "f/5",
+          "shutterSpeed": "1/100s",
+          "iso": "250",
+          "focalLength": "31mm"
+        },
+        "extra": {
+          "dimensions": "6000 × 3376",
+          "software": "ILCE-6400 v2.00"
+        },
+        "tags": [],
+        "aspectRatio": "landscape",
+        "width": 6000,
+        "height": 3376
+      },
+      {
+        "id": "bavi-dat01237",
+        "src": "/photos/everyone/bavi/DAT01237.JPG",
+        "title": {
+          "vi": "Cuối cùng cũng có cái thành công",
+          "en": "Finally Something Successful",
+          "zh-TW": "總算有一個成功的了"
+        },
+        "date": "07/11/2026",
+        "location": {
+          "vi": "Ba Vì, Hà Nội",
+          "en": "Ba Vi, Hanoi",
+          "zh-TW": "河內巴維"
+        },
+        "story": {
+          "vi": "",
+          "en": "",
+          "zh-TW": ""
+        },
+        "exif": {
+          "camera": "Sony ILCE-6400",
+          "lens": "E PZ 16-50mm F3.5-5.6 OSS II",
+          "aperture": "f/5.6",
+          "shutterSpeed": "1/100s",
+          "iso": "800",
+          "focalLength": "19mm"
+        },
+        "extra": {
+          "dimensions": "6000 × 3376",
+          "software": "ILCE-6400 v2.00"
+        },
+        "tags": [],
+        "aspectRatio": "landscape",
+        "width": 6000,
+        "height": 3376
+      },
+      {
+        "id": "bavi-video",
+        "youtubeUrl": "https://youtu.be/nCxkGse9Uy4",
+        "title": {
+          "vi": "Ba Vì 2026",
+          "en": "Ba Vi 2026",
+          "zh-TW": "巴維 2026"
+        },
+        "date": "",
+        "location": {
+          "vi": "Ba Vì, Hà Nội",
+          "en": "Ba Vi, Hanoi",
+          "zh-TW": "河內巴維"
+        },
+        "story": {
+          "vi": "Tổng hợp những diễn biến chính của chuyến đi từ săn mây đến trú mưa, nhóm bếp và tìm cách sinh tồn. Video mang tính chất lưu niệm.",
+          "en": "A summary of the trip's main events from cloud hunting to sheltering from the rain, lighting a fire, and trying to survive. Video is for archival purposes.",
+          "zh-TW": "總結此行的主要進展：從追雲到躲雨、起灶生火以及尋求生存。影片僅作紀念用途。"
+        },
+        "tags": [
+          {
+            "vi": "Ba Vì",
+            "en": "Ba Vi",
+            "zh-TW": "巴維"
+          },
+          {
+            "vi": "săn mây hụt",
+            "en": "failed cloud hunting",
+            "zh-TW": "撲空追雲"
+          },
+          {
+            "vi": "cắm trại",
+            "en": "camping",
+            "zh-TW": "露營"
+          },
+          {
+            "vi": "sinh tồn",
+            "en": "survival",
+            "zh-TW": "求生"
+          },
+          {
+            "vi": "tại Duy",
+            "en": "blame Duy",
+            "zh-TW": "都怪 Duy"
+          }
+        ]
       }
     ]
   }

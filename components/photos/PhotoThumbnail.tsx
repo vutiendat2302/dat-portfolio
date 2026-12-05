@@ -1,3 +1,5 @@
+"use client";
+
 import Image from "next/image";
 
 import type { PhotoPreview } from "@/data/types";
@@ -17,20 +19,26 @@ export function PhotoThumbnail({
   className,
   photoIndex,
 }: PhotoThumbnailProps) {
-  const srcSet = preview.variants.map(({ src, width }) => `${src} ${width}w`).join(", ");
+  const src = preview.variants[0].src;
+  const image = (
+    <Image
+      src={src}
+      alt={alt}
+      fill
+      loading="lazy"
+      unoptimized
+      className={className}
+      data-photo-index={photoIndex}
+      onError={(event) => event.currentTarget.classList.add("invisible")}
+    />
+  );
+  if (!src.startsWith("/photo-variants/")) return image;
 
+  const srcSet = preview.variants.map(({ src, width }) => `${src} ${width}w`).join(", ");
   return (
     <picture>
       <source type="image/webp" srcSet={srcSet} sizes={`auto, ${sizes}`} />
-      <Image
-        src={preview.variants[0].src}
-        alt={alt}
-        fill
-        loading="lazy"
-        unoptimized
-        className={className}
-        data-photo-index={photoIndex}
-      />
+      {image}
     </picture>
   );
 }

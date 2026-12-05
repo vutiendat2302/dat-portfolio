@@ -3,23 +3,25 @@ import Link from "next/link";
 import { PhotoThumbnail } from "@/components/photos/PhotoThumbnail";
 import type { PhotoAlbumCard } from "@/data/types";
 import { localePath, type Locale } from "@/i18n/config";
+import type { Dictionary } from "@/i18n/types";
+import { formatMediaCount } from "@/lib/albumMedia";
 
 interface AlbumCardProps {
   album: PhotoAlbumCard;
   locale: Locale;
-  photoCountLabel: string;
+  mediaCountLabels: Dictionary["photosPage"]["mediaCount"];
   viewAlbumLabel: string;
 }
 
 export function AlbumCard({
   album,
   locale,
-  photoCountLabel,
+  mediaCountLabels,
   viewAlbumLabel,
 }: AlbumCardProps) {
   const title = album.title[locale];
   const description = album.description?.[locale];
-  const photoCount = album.photoCount;
+  const mediaCount = formatMediaCount(album.mediaCount, mediaCountLabels);
   const albumUrl = localePath(locale, `/photos/${album.slug}`);
 
   // Trích xuất tháng/năm từ album.date (ví dụ: "10/11/2026 - 11/11/2026" -> "11/2026")
@@ -91,7 +93,7 @@ export function AlbumCard({
         {/* Metadata & View Album Action */}
         <div className="mt-auto pt-2.5 border-t border-border/60 flex items-center justify-between text-xs sm:text-sm text-muted">
           <span>
-            {displayDate} · {photoCount} {photoCountLabel}
+            {[displayDate, mediaCount].filter(Boolean).join(" · ")}
           </span>
         </div>
       </div>

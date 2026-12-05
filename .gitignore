@@ -51,6 +51,21 @@ lerna-debug.log*
 # 3. Local storage & uploads
 # ------------------------------------------------------------------------------
 # Local media / static uploads (Local testing before S3/MinIO)
+
+# Album videos are published as YouTube links.
+*.[mM][pP]4
+*.[mM][oO][vV]
+*.[wW][eE][bB][mM]
+*.[mM][kK][vV]
+*.[aA][vV][iI]
+*.[mM]4[vV]
+*.[mM][tT][sS]
+*.[mM]2[tT][sS]
+*.[wW][mM][vV]
+*.[mM][pP][gG]
+*.[mM][pP][eE][gG]
+*.3[gG][pP]
+
 uploads/
 media/
 storage/

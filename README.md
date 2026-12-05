@@ -164,16 +164,18 @@ npm run translate
 
 ---
 
-## Tạo album và thêm ảnh
+## Tạo album, thêm ảnh và video
 
 Xem [hướng dẫn tạo album và viết bài kỹ thuật](docs/huong-dan-xuat-ban-noi-dung.md) để xem ví dụ, mẫu frontmatter và checklist trước khi xuất bản.
 
-1. Đặt ảnh gốc trong `public/photos/me/<slug-album>/` hoặc `public/photos/everyone/<slug-album>/`.
-2. Chạy `npm run exif` để tìm hoặc tạo album theo thư mục và điền EXIF. Có thể sửa tiêu đề, mô tả hoặc ảnh bìa trong `data/source/photos.json` sau khi đồng bộ.
+1. Đặt ảnh gốc và video local trong `public/photos/me/<slug-album>/` hoặc `public/photos/everyone/<slug-album>/`.
+2. Chạy `npm run exif` để tạo hoặc cập nhật album theo thư mục, điền EXIF và tạo mục chờ link YouTube cho video. Mở `data/source/photos.json` để chỉnh `story`, `credits` và tự dán link vào `youtubeUrl`.
 3. Chạy `npm run translate` để cập nhật `data/translations/photos.json`, sau đó chạy `npm run photos:variants` để tạo WebP cho các ảnh đã có trong dữ liệu xuất bản.
 4. Commit ảnh gốc mới, dữ liệu album, `data/photoVariants.json` và các file WebP mới trong `public/photo-variants/` cùng nhau.
 
 Lưới ảnh và thẻ album dùng WebP theo chiều rộng hiển thị. Bìa bên trong album tải file gốc. Khi bấm xem ảnh, cửa sổ xem hiển thị thumbnail đã tải nếu có, rồi thay bằng file JPEG/PNG gốc.
+
+Video dùng thumbnail và player YouTube. Bộ đếm tách riêng ảnh và video, ví dụ `3 ảnh · 1 video`. Git bỏ qua các file video local qua `.gitignore`.
 
 `npm run build` kiểm tra các bản WebP trước khi biên dịch. Nếu build báo ảnh bị thiếu hoặc đã cũ, chạy lại `npm run photos:variants` và commit các file vừa cập nhật.
 
