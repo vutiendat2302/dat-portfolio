@@ -104,6 +104,7 @@ export const vi: Dictionary = {
     allAlbums: "Tất cả album",
     lightbox: {
       download: "Tải ảnh",
+      loadError: "Không tải được ảnh gốc.",
       copyLink: "Sao chép link",
       copied: "Đã sao chép link!",
       close: "Đóng",

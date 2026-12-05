@@ -4,7 +4,7 @@ import { Suspense } from "react";
 
 import { Container } from "@/components/common/Container";
 import { PhotoGallery } from "@/components/photos/PhotoGallery";
-import { photoAlbums } from "@/data/photos";
+import { photoAlbumCards } from "@/data/photos";
 import { isLocale, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/getDictionary";
 import { createMetadata } from "@/lib/seo";
@@ -37,7 +37,7 @@ export default async function PhotosPage({ params }: PhotosPageProps) {
   return (
     <Container className="pt-4 pb-14 sm:pt-6 sm:pb-20 lg:pt-8 lg:pb-24">
       <Suspense fallback={null}>
-        <PhotoGallery albums={photoAlbums} locale={locale} dictionary={dictionary} />
+        <PhotoGallery albums={photoAlbumCards} locale={locale} dictionary={dictionary} />
       </Suspense>
     </Container>
   );

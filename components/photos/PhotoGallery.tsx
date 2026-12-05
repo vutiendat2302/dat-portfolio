@@ -5,12 +5,12 @@ import { useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 
 import { AlbumCard } from "@/components/photos/AlbumCard";
-import type { PhotoAlbum } from "@/data/types";
+import type { PhotoAlbumCard } from "@/data/types";
 import { localePath, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/types";
 
 interface PhotoGalleryProps {
-  albums: PhotoAlbum[];
+  albums: PhotoAlbumCard[];
   locale: Locale;
   dictionary: Dictionary;
 }

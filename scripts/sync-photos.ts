@@ -2,6 +2,7 @@ import fs from "node:fs/promises";
 import fsSync from "node:fs";
 import path from "node:path";
 import exifr from "exifr";
+import sharp from "sharp";
 
 interface PhotoExif {
   camera?: string;
@@ -67,40 +68,34 @@ interface SourcePhotoAlbum {
 const PUBLIC_PHOTOS_DIR = path.join(process.cwd(), "public", "photos");
 const SOURCE_PHOTOS_JSON = path.join(process.cwd(), "data", "source", "photos.json");
 
-/**
- * Extracts true pixel dimensions directly from PNG and JPEG headers without external binaries.
- */
-function getImageDimensions(filePath: string): { width: number; height: number } | null {
-  try {
-    const buf = fsSync.readFileSync(filePath);
+function photoFolder(src: string): string | undefined {
+  return /^\/photos\/((?:me|everyone)\/[^/]+)\//.exec(src)?.[1];
+}
 
-    // PNG format (bytes 16-24)
-    if (buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4e && buf[3] === 0x47) {
-      return {
-        width: buf.readUInt32BE(16),
-        height: buf.readUInt32BE(20),
-      };
-    }
+function toSlug(name: string): string {
+  return name.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "")
+    .replace(/đ/g, "d").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
 
-    // JPEG format (scan SOF0, SOF1, SOF2 markers)
-    if (buf[0] === 0xff && buf[1] === 0xd8) {
-      let offset = 2;
-      while (offset < buf.length) {
-        if (buf[offset] !== 0xff) break;
-        const marker = buf[offset + 1];
-        if (marker === 0xc0 || marker === 0xc1 || marker === 0xc2) {
-          return {
-            height: buf.readUInt16BE(offset + 5),
-            width: buf.readUInt16BE(offset + 7),
-          };
-        }
-        offset += 2 + buf.readUInt16BE(offset + 2);
-      }
-    }
-  } catch {
-    // Fallback if unable to read header
-  }
-  return null;
+function uniqueId(base: string, used: ReadonlySet<string>): string {
+  let id = base;
+  for (let suffix = 2; used.has(id); suffix++) id = `${base}-${suffix}`;
+  return id;
+}
+
+function fillAlbumDates(album: SourcePhotoAlbum): void {
+  if (album.year && album.date) return;
+
+  const dates = album.photos.flatMap(({ date }) => {
+    const match = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(date);
+    return match ? [{ date, year: match[3], order: `${match[3]}${match[2]}${match[1]}` }] : [];
+  }).sort((a, b) => a.order.localeCompare(b.order));
+  const first = dates[0];
+  if (!first) return;
+
+  const last = dates[dates.length - 1];
+  if (!album.year) album.year = first.year;
+  if (!album.date) album.date = first.date === last.date ? first.date : `${first.date} - ${last.date}`;
 }
 
 /**
@@ -222,7 +217,7 @@ function titleFromFilename(filename: string): string {
 /**
  * Main auto-sync workflow.
  */
-async function syncPhotos() {
+async function syncPhotos(): Promise<void> {
   console.log("\n📷 DAT Portfolio — Automated EXIF & Photo Sync Tool");
   console.log("===================================================\n");
 
@@ -238,13 +233,13 @@ async function syncPhotos() {
 
   // 2. Load existing data/source/photos.json
   let albums: SourcePhotoAlbum[] = [];
-  if (fsSync.existsSync(SOURCE_PHOTOS_JSON)) {
-    try {
-      const raw = await fs.readFile(SOURCE_PHOTOS_JSON, "utf8");
-      albums = JSON.parse(raw);
-    } catch (err) {
-      console.warn(`⚠️ Không thể đọc ${SOURCE_PHOTOS_JSON}, tạo cấu trúc mới.`, err);
-      albums = [];
+  try {
+    const raw = await fs.readFile(SOURCE_PHOTOS_JSON, "utf8");
+    albums = JSON.parse(raw);
+    if (!Array.isArray(albums)) throw new Error("Dữ liệu album phải là một mảng.");
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== "ENOENT") {
+      throw new Error(`Không thể đọc ${SOURCE_PHOTOS_JSON}`, { cause: error });
     }
   }
 
@@ -252,11 +247,29 @@ async function syncPhotos() {
   let totalNew = 0;
 
   // Build a lookup map of existing photo records by web src
-  const existingPhotosMap = new Map<string, { album: SourcePhotoAlbum; photo: SourcePhotoItem }>();
+  const existingPhotosMap = new Map<string, SourcePhotoItem>();
+  const albumsByFolder = new Map<string, Set<SourcePhotoAlbum>>();
+  const usedAlbumIds = new Set(albums.flatMap(({ id, slug }) => [id, slug]));
+  const directAlbums = new Map<SourcePhotoAlbum["category"], SourcePhotoAlbum>();
+
   for (const album of albums) {
     for (const photo of album.photos) {
-      existingPhotosMap.set(photo.src, { album, photo });
+      existingPhotosMap.set(photo.src, photo);
+      const folder = photoFolder(photo.src);
+      if (folder?.startsWith(`${album.category}/`)) {
+        const owners = albumsByFolder.get(folder) ?? new Set<SourcePhotoAlbum>();
+        owners.add(album);
+        albumsByFolder.set(folder, owners);
+      }
     }
+  }
+
+  for (const category of ["me", "everyone"] as const) {
+    const matching = albums.filter((album) => album.category === category);
+    const direct = matching.find((album) =>
+      album.photos.some(({ src }) => path.posix.dirname(src) === `/photos/${category}`),
+    ) ?? matching[0];
+    if (direct) directAlbums.set(category, direct);
   }
 
   // 3. Process each image file on disk
@@ -264,12 +277,11 @@ async function syncPhotos() {
     const relToPublic = path.relative(path.join(process.cwd(), "public"), filePath);
     const webSrc = `/${relToPublic.split(path.sep).join("/")}`;
 
-    // Dimensions
-    const dims = getImageDimensions(filePath);
+    const dims = await sharp(filePath).metadata().then(({ autoOrient }) => autoOrient, () => undefined);
     const width = dims?.width;
     const height = dims?.height;
 
-    let aspectRatio: "square" | "portrait" | "landscape" = "landscape";
+    let aspectRatio: SourcePhotoItem["aspectRatio"];
     if (width && height) {
       const ratio = width / height;
       if (ratio < 0.9) aspectRatio = "portrait";
@@ -325,12 +337,13 @@ async function syncPhotos() {
       : "";
 
     // 4. Update existing or insert new
-    if (existingPhotosMap.has(webSrc)) {
+    const existing = existingPhotosMap.get(webSrc);
+    if (existing) {
       // Existing photo: update technical specs, preserve custom title & story & tags
-      const { photo } = existingPhotosMap.get(webSrc)!;
+      const photo = existing;
       if (width) photo.width = width;
       if (height) photo.height = height;
-      photo.aspectRatio = aspectRatio;
+      if (aspectRatio) photo.aspectRatio = aspectRatio;
 
       if (hasRealExif) {
         photo.exif = exifObj;
@@ -346,47 +359,61 @@ async function syncPhotos() {
     } else {
       // New photo found on disk
       const filename = path.basename(filePath);
-      const photoId = path.parse(filename).name.toLowerCase().replace(/[^a-z0-9]/g, "-");
+      const category = webSrc.startsWith("/photos/everyone/") ? "everyone" : "me";
+      const folder = photoFolder(webSrc);
+      const folderName = folder?.split("/")[1];
+      const folderSlug = folderName ? toSlug(folderName) : "";
+      let targetAlbum = directAlbums.get(category);
+
+      if (folder) {
+        const owners = albumsByFolder.get(folder);
+        const candidates = owners?.size ? [...owners] : albums.filter((album) =>
+          album.category === category && (album.id === folderSlug || album.slug === folderSlug),
+        );
+        if (candidates.length > 1) {
+          const slugs = candidates.map(({ slug }) => slug).join(", ");
+          throw new Error(`Thư mục /photos/${folder}/ thuộc nhiều album: ${slugs}`);
+        }
+        targetAlbum = candidates[0];
+      }
+
+      if (!targetAlbum) {
+        const defaultSlug = folder ? "album" : category === "me" ? "khoanh-khac-cua-minh" : "nhan-vat-phu";
+        const id = uniqueId(folderSlug || defaultSlug, usedAlbumIds);
+        targetAlbum = {
+          id,
+          slug: id,
+          title: folderName ? titleFromFilename(`${folderName}.jpg`)
+            : category === "me" ? "Khoảnh khắc của mình" : "Bộ ảnh mới",
+          category,
+          year: "",
+          coverImage: "",
+          photos: [],
+        };
+        albums.push(targetAlbum);
+        usedAlbumIds.add(id);
+        if (!folder) directAlbums.set(category, targetAlbum);
+      }
+      if (folder) albumsByFolder.set(folder, new Set([targetAlbum]));
+
+      const fileSlug = toSlug(path.parse(filename).name) || "anh";
+      const photoId = uniqueId(`${targetAlbum.id}-${fileSlug}`, new Set(targetAlbum.photos.map(({ id }) => id)));
 
       const newPhotoItem: SourcePhotoItem = {
         id: photoId,
         src: webSrc,
         title: titleFromFilename(filename),
-        date: exifDate || formatDate(new Date()),
-        location: "Hà Nội",
-        story: "",
+        date: exifDate,
+        location: "",
         exif: hasRealExif ? exifObj : undefined,
         extra: Object.values(extraObj).some(Boolean) ? extraObj : undefined,
-        tags: ["đời thường"],
         aspectRatio,
         width,
         height,
       };
 
-      // Find suitable album by path (e.g. public/photos/me vs public/photos/everyone)
-      const relDir = path.relative(PUBLIC_PHOTOS_DIR, path.dirname(filePath));
-      const pathParts = relDir.split(path.sep);
-      const category: "me" | "everyone" = pathParts[0] === "everyone" ? "everyone" : "me";
-
-      let targetAlbum = albums.find((a) => a.category === category);
-      if (!targetAlbum) {
-        // Create new album if none exists for category
-        targetAlbum = {
-          id: category === "me" ? "khoanh-khac-cua-minh" : "nhan-vat-phu",
-          slug: category === "me" ? "khoanh-khac-cua-minh" : "nhan-vat-phu",
-          title: category === "me" ? "Khoảnh khắc của mình" : "Bộ ảnh mới",
-          description: "Những khoảnh khắc tự nhiên được ghi lại chân thực.",
-          category,
-          year: "2026",
-          location: "Hà Nội",
-          coverImage: webSrc,
-          photos: [],
-        };
-        albums.push(targetAlbum);
-      }
-
       targetAlbum.photos.push(newPhotoItem);
-      existingPhotosMap.set(webSrc, { album: targetAlbum, photo: newPhotoItem });
+      existingPhotosMap.set(webSrc, newPhotoItem);
       totalNew++;
       console.log(`  ✨ Thêm ảnh mới vào [${targetAlbum.title}]: ${webSrc}`);
     }
@@ -398,6 +425,7 @@ async function syncPhotos() {
       if (!album.coverImage) {
         album.coverImage = album.photos[0].src;
       }
+      fillAlbumDates(album);
 
       // Infer camera and lens from photos if not already set
       if (!album.camera) {
@@ -420,7 +448,7 @@ async function syncPhotos() {
         if (p.height && p.height > maxDim) maxDim = p.height;
         if (p.aspectRatio === "portrait") portraits++;
         else if (p.aspectRatio === "landscape") landscapes++;
-        else squares++;
+        else if (p.aspectRatio === "square") squares++;
       }
 
       const statParts: string[] = [];
@@ -429,7 +457,8 @@ async function syncPhotos() {
       if (squares > 0) statParts.push(`${squares} ảnh vuông`);
 
       const resStr = maxDim > 0 ? `Tối đa ${maxDim}px` : "Chất lượng gốc";
-      album.stats = `${album.photos.length} ảnh (${statParts.join(", ")}) · ${resStr}`;
+      const breakdown = statParts.length ? ` (${statParts.join(", ")})` : "";
+      album.stats = `${album.photos.length} ảnh${breakdown} · ${resStr}`;
     }
   }
 

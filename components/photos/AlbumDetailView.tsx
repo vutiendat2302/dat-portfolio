@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 import { GooglePhotosGrid } from "@/components/photos/GooglePhotosGrid";
 import { PhotoLightbox } from "@/components/photos/PhotoLightbox";
@@ -93,7 +93,8 @@ export function AlbumDetailView({
   locale,
   dictionary,
 }: AlbumDetailViewProps) {
-  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const gridRef = useRef<HTMLElement>(null);
+  const [selection, setSelection] = useState<{ index: number; previewSrc: string } | null>(null);
 
   const t = dictionary.photosPage;
   const albumTitle = album.title[locale];
@@ -107,21 +108,22 @@ export function AlbumDetailView({
     album.stats?.vi ||
     getComputedAlbumStats(album.photos, locale);
 
-  const activePhoto =
-    lightboxIndex !== null ? album.photos[lightboxIndex] || null : null;
+  const activePhoto = selection ? album.photos[selection.index] : null;
 
-  const handlePrevPhoto = () => {
-    if (lightboxIndex === null) return;
-    setLightboxIndex((prev) =>
-      prev !== null && prev > 0 ? prev - 1 : album.photos.length - 1,
+  const selectPhoto = (index: number): void => {
+    const thumbnail = gridRef.current?.querySelector<HTMLImageElement>(
+      `img[data-photo-index="${index}"]`,
     );
+    const previewSrc = thumbnail?.complete && thumbnail.naturalWidth > 0
+      ? thumbnail.currentSrc
+      : album.photos[index].preview.blurDataURL;
+    setSelection({ index, previewSrc });
   };
 
-  const handleNextPhoto = () => {
-    if (lightboxIndex === null) return;
-    setLightboxIndex((prev) =>
-      prev !== null && prev < album.photos.length - 1 ? prev + 1 : 0,
-    );
+  const stepPhoto = (direction: -1 | 1): void => {
+    if (!selection) return;
+    const count = album.photos.length;
+    selectPhoto((selection.index + direction + count) % count);
   };
 
   return (
@@ -148,8 +150,10 @@ export function AlbumDetailView({
           src={album.coverImage}
           alt={albumTitle}
           fill
-          priority
+          preload
           unoptimized
+          placeholder="blur"
+          blurDataURL={album.coverPreview.blurDataURL}
           className="object-cover rounded-none"
         />
       </div>
@@ -270,7 +274,7 @@ export function AlbumDetailView({
       </div>
 
       {/* 4. Google Photos Justified Row Grid (Image 2: flush straight borders on all rows, real EXIF on hover) */}
-      <section className="py-8 sm:py-12" aria-labelledby="album-photos-heading">
+      <section ref={gridRef} className="py-8 sm:py-12" aria-labelledby="album-photos-heading">
         <h2 id="album-photos-heading" className="sr-only">
           {albumTitle}
         </h2>
@@ -279,7 +283,7 @@ export function AlbumDetailView({
           <GooglePhotosGrid
             photos={album.photos}
             locale={locale}
-            onSelectPhoto={(idx) => setLightboxIndex(idx)}
+            onSelectPhoto={selectPhoto}
           />
         ) : (
           <p className="text-sm text-muted">{t.empty}</p>
@@ -338,18 +342,19 @@ export function AlbumDetailView({
       </div>
 
       {/* 6. Lightbox Modal */}
-      {lightboxIndex !== null && activePhoto ? (
+      {selection && activePhoto ? (
         <PhotoLightbox
-          key={activePhoto.id}
+          key={selection.index}
           photo={activePhoto}
           album={album}
-          currentIndex={lightboxIndex}
+          previewSrc={selection.previewSrc}
+          currentIndex={selection.index}
           totalPhotos={album.photos.length}
           locale={locale}
           labels={dictionary.photosPage.lightbox}
-          onClose={() => setLightboxIndex(null)}
-          onPrev={handlePrevPhoto}
-          onNext={handleNextPhoto}
+          onClose={() => setSelection(null)}
+          onPrev={() => stepPhoto(-1)}
+          onNext={() => stepPhoto(1)}
         />
       ) : null}
     </div>

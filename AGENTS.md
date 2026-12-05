@@ -344,7 +344,7 @@ Tác giả chỉ cần viết tiếng Việt đơn thuần tại thư mục này
 - `data/source/about.json`
 - `data/source/photos.json`
 
-Quản lý thông số ảnh tự động: Khi tác giả thả ảnh mới vào `public/photos/`, chạy lệnh `npm run exif` để tự động quét độ phân giải và trích xuất thông số EXIF thực tế (máy, ống kính, f/, tốc, ISO, tiêu cự) vào `data/source/photos.json`.
+Đặt ảnh album trong `public/photos/me/<slug-album>/` hoặc `public/photos/everyone/<slug-album>/`. `npm run exif` và `npm run photos:sync` dùng cùng script để nhận diện album theo thư mục, tạo album khi cần và điền kích thước cùng EXIF thực tế vào `data/source/photos.json`. Ảnh đã khai báo giữ album theo `src`. Với ảnh mới, ưu tiên album cùng nhóm đã có ảnh từ thư mục đó, rồi mới xét `id` hoặc `slug`. Chạy `npm run translate` rồi `npm run photos:variants` để cập nhật dữ liệu xuất bản.
 
 ### 6.2. Tầng dịch tự động (`data/translations/*.json`)
 
