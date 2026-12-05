@@ -73,7 +73,8 @@ export interface Dictionary {
       everyone: string;
     };
     seriesTitle: string;
-    photoCount: string;
+    mediaCount: { photo: string; photos: string; video: string; videos: string };
+    playVideo: string;
     viewAlbum: string;
     empty: string;
     breadcrumbPhotos: string;
@@ -109,6 +110,7 @@ export interface Dictionary {
       next: string;
       zoomIn: string;
       zoomOut: string;
+      openYouTube: string;
     };
   };
   cvPage: {

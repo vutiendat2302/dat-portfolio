@@ -9,6 +9,7 @@ import type { Locale } from "@/i18n/config";
 interface GooglePhotosGridProps {
   photos: PhotoItem[];
   locale: Locale;
+  playVideoLabel: string;
   onSelectPhoto: (index: number) => void;
 }
 
@@ -127,6 +128,7 @@ function computeJustifiedRows(
 export function GooglePhotosGrid({
   photos,
   locale,
+  playVideoLabel,
   onSelectPhoto,
 }: GooglePhotosGridProps) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -198,7 +200,7 @@ export function GooglePhotosGrid({
                       onSelectPhoto(item.originalIndex);
                     }
                   }}
-                  aria-label={photoTitle}
+                  aria-label={photo.youtubeUrl ? `${playVideoLabel} · ${photoTitle}` : photoTitle}
                 >
                   <PhotoThumbnail
                     preview={photo.preview}
@@ -207,6 +209,16 @@ export function GooglePhotosGrid({
                     photoIndex={item.originalIndex}
                     className="object-cover rounded-none transition-transform duration-300 group-hover:scale-[1.02]"
                   />
+
+                  {photo.youtubeUrl ? (
+                    <span aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 grid place-items-center">
+                      <span className="grid h-9 w-13 place-items-center rounded-xl bg-red-600 text-white shadow-md group-hover:bg-red-700">
+                        <svg viewBox="0 0 24 24" className="size-5 fill-current">
+                          <path d="M8 5v14l12-7z" />
+                        </svg>
+                      </span>
+                    </span>
+                  ) : null}
 
                   {/* Google Photos style hover overlay with real EXIF badges */}
                   <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-black/85 via-black/35 to-transparent p-3 sm:p-4 opacity-0 transition-opacity duration-200 group-hover:opacity-100 pointer-events-none rounded-none text-white">

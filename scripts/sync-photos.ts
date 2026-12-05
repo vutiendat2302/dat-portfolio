@@ -3,6 +3,7 @@ import fsSync from "node:fs";
 import path from "node:path";
 import exifr from "exifr";
 import sharp from "sharp";
+import { formatMediaCount, getAlbumMediaCount, getPublishedAlbumMedia, isLocalAlbumImage, localVideoExtensions } from "@/lib/albumMedia";
 
 interface PhotoExif {
   camera?: string;
@@ -20,7 +21,9 @@ interface PhotoExtra {
 
 interface SourcePhotoItem {
   id: string;
-  src: string;
+  src?: string;
+  youtubeUrl?: string;
+  videoFile?: string;
   title: string;
   date: string;
   location: string;
@@ -54,6 +57,7 @@ interface SourcePhotoAlbum {
   description?: string;
   story?: string;
   credits?: SourcePhotoCredits;
+  published?: boolean;
   category: "me" | "everyone";
   year: string;
   date?: string;
@@ -83,10 +87,10 @@ function uniqueId(base: string, used: ReadonlySet<string>): string {
   return id;
 }
 
-function fillAlbumDates(album: SourcePhotoAlbum): void {
+function fillAlbumDates(album: SourcePhotoAlbum, photos: SourcePhotoItem[]): void {
   if (album.year && album.date) return;
 
-  const dates = album.photos.flatMap(({ date }) => {
+  const dates = photos.flatMap(({ date }) => {
     const match = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(date);
     return match ? [{ date, year: match[3], order: `${match[3]}${match[2]}${match[1]}` }] : [];
   }).sort((a, b) => a.order.localeCompare(b.order));
@@ -158,9 +162,9 @@ function cleanCamera(make?: string, model?: string): string {
 }
 
 /**
- * Recursively find all supported image files in a directory, deduplicating symlinks/copies.
+ * Find local album media, deduplicating symlink targets.
  */
-async function scanImageFiles(dir: string, seenRealPaths = new Set<string>()): Promise<string[]> {
+async function scanMediaFiles(dir: string, seenRealPaths = new Set<string>()): Promise<string[]> {
   const entries = await fs.readdir(dir, { withFileTypes: true });
   const files: string[] = [];
 
@@ -178,11 +182,11 @@ async function scanImageFiles(dir: string, seenRealPaths = new Set<string>()): P
     const fullPath = path.join(dir, entry.name);
 
     if (entry.isDirectory()) {
-      const subFiles = await scanImageFiles(fullPath, seenRealPaths);
+      const subFiles = await scanMediaFiles(fullPath, seenRealPaths);
       files.push(...subFiles);
     } else if (entry.isFile() || entry.isSymbolicLink()) {
       const ext = path.extname(entry.name).toLowerCase();
-      if ([".jpg", ".jpeg", ".png", ".webp"].includes(ext)) {
+      if ([".jpg", ".jpeg", ".png", ".webp"].includes(ext) || localVideoExtensions.has(ext)) {
         try {
           const real = fsSync.realpathSync(fullPath);
           if (seenRealPaths.has(real)) {
@@ -228,8 +232,8 @@ async function syncPhotos(): Promise<void> {
 
   // 1. Scan all image files in public/photos/
   console.log(`🔍 Quét thư mục ảnh: public/photos/ ...`);
-  const imageFiles = await scanImageFiles(PUBLIC_PHOTOS_DIR);
-  console.log(`✓ Tìm thấy ${imageFiles.length} tệp ảnh trên đĩa.\n`);
+  const mediaFiles = await scanMediaFiles(PUBLIC_PHOTOS_DIR);
+  console.log(`✓ Tìm thấy ${mediaFiles.length} tệp ảnh hoặc video.\n`);
 
   // 2. Load existing data/source/photos.json
   let albums: SourcePhotoAlbum[] = [];
@@ -247,15 +251,20 @@ async function syncPhotos(): Promise<void> {
   let totalNew = 0;
 
   // Build a lookup map of existing photo records by web src
-  const existingPhotosMap = new Map<string, SourcePhotoItem>();
+  const existingMedia = new Map<string, SourcePhotoItem>();
+  const videoThumbnails = new Set<string>();
   const albumsByFolder = new Map<string, Set<SourcePhotoAlbum>>();
   const usedAlbumIds = new Set(albums.flatMap(({ id, slug }) => [id, slug]));
   const directAlbums = new Map<SourcePhotoAlbum["category"], SourcePhotoAlbum>();
 
   for (const album of albums) {
     for (const photo of album.photos) {
-      existingPhotosMap.set(photo.src, photo);
-      const folder = photoFolder(photo.src);
+      const isVideo = photo.youtubeUrl !== undefined || Boolean(photo.videoFile);
+      if (isVideo && isLocalAlbumImage(photo.src)) videoThumbnails.add(photo.src);
+      const localFile = isVideo ? photo.videoFile : photo.src;
+      if (!localFile) continue;
+      existingMedia.set(localFile, photo);
+      const folder = photoFolder(localFile);
       if (folder?.startsWith(`${album.category}/`)) {
         const owners = albumsByFolder.get(folder) ?? new Set<SourcePhotoAlbum>();
         owners.add(album);
@@ -267,17 +276,22 @@ async function syncPhotos(): Promise<void> {
   for (const category of ["me", "everyone"] as const) {
     const matching = albums.filter((album) => album.category === category);
     const direct = matching.find((album) =>
-      album.photos.some(({ src }) => path.posix.dirname(src) === `/photos/${category}`),
+      album.photos.some(({ src, videoFile }) =>
+        path.posix.dirname(videoFile || src || "") === `/photos/${category}`,
+      ),
     ) ?? matching[0];
     if (direct) directAlbums.set(category, direct);
   }
 
-  // 3. Process each image file on disk
-  for (const filePath of imageFiles) {
+  for (const filePath of mediaFiles) {
     const relToPublic = path.relative(path.join(process.cwd(), "public"), filePath);
     const webSrc = `/${relToPublic.split(path.sep).join("/")}`;
+    const isVideo = localVideoExtensions.has(path.extname(filePath).toLowerCase());
+    const existing = existingMedia.get(webSrc);
+    if (isVideo ? existing : !existing && videoThumbnails.has(webSrc)) continue;
 
-    const dims = await sharp(filePath).metadata().then(({ autoOrient }) => autoOrient, () => undefined);
+    const dims = isVideo ? undefined
+      : await sharp(filePath).metadata().then(({ autoOrient }) => autoOrient, () => undefined);
     const width = dims?.width;
     const height = dims?.height;
 
@@ -292,7 +306,7 @@ async function syncPhotos(): Promise<void> {
     // EXIF
     let parsedExif: Record<string, unknown> | null = null;
     try {
-      parsedExif = await exifr.parse(filePath, {
+      parsedExif = isVideo ? null : await exifr.parse(filePath, {
         tiff: true,
         exif: true,
       });
@@ -337,7 +351,6 @@ async function syncPhotos(): Promise<void> {
       : "";
 
     // 4. Update existing or insert new
-    const existing = existingPhotosMap.get(webSrc);
     if (existing) {
       // Existing photo: update technical specs, preserve custom title & story & tags
       const photo = existing;
@@ -385,8 +398,17 @@ async function syncPhotos(): Promise<void> {
           slug: id,
           title: folderName ? titleFromFilename(`${folderName}.jpg`)
             : category === "me" ? "Khoảnh khắc của mình" : "Bộ ảnh mới",
+          description: "",
+          story: "",
+          credits: {
+            title: "",
+            photographer: { name: "", role: "", note: "" },
+            model: { name: "", role: "", note: "" },
+          },
           category,
           year: "",
+          date: "",
+          location: "",
           coverImage: "",
           photos: [],
         };
@@ -396,12 +418,12 @@ async function syncPhotos(): Promise<void> {
       }
       if (folder) albumsByFolder.set(folder, new Set([targetAlbum]));
 
-      const fileSlug = toSlug(path.parse(filename).name) || "anh";
+      const fileSlug = toSlug(path.parse(filename).name) || (isVideo ? "video" : "anh");
       const photoId = uniqueId(`${targetAlbum.id}-${fileSlug}`, new Set(targetAlbum.photos.map(({ id }) => id)));
 
       const newPhotoItem: SourcePhotoItem = {
         id: photoId,
-        src: webSrc,
+        ...(isVideo ? { videoFile: webSrc, youtubeUrl: "", story: "", tags: [] } : { src: webSrc }),
         title: titleFromFilename(filename),
         date: exifDate,
         location: "",
@@ -413,27 +435,30 @@ async function syncPhotos(): Promise<void> {
       };
 
       targetAlbum.photos.push(newPhotoItem);
-      existingPhotosMap.set(webSrc, newPhotoItem);
+      existingMedia.set(webSrc, newPhotoItem);
       totalNew++;
-      console.log(`  ✨ Thêm ảnh mới vào [${targetAlbum.title}]: ${webSrc}`);
+      console.log(`  ✨ Thêm ${isVideo ? "mẫu video" : "ảnh"} vào [${targetAlbum.title}]: ${webSrc}`);
     }
   }
 
   // 5. Update album metadata (cameras, lenses, computed statistics)
   for (const album of albums) {
-    if (album.photos.length > 0) {
+    const published = getPublishedAlbumMedia(album.photos, album.slug);
+    if (published.length > 0) {
       if (!album.coverImage) {
-        album.coverImage = album.photos[0].src;
+        const firstLocal = published.find((p) => !p.youtubeUrl && isLocalAlbumImage(p.src));
+        const firstYouTube = published.find((p) => p.youtubeUrl);
+        album.coverImage = firstLocal?.src || firstYouTube?.src || firstYouTube?.youtubeUrl || "";
       }
-      fillAlbumDates(album);
+      fillAlbumDates(album, published);
 
       // Infer camera and lens from photos if not already set
       if (!album.camera) {
-        const foundCamera = album.photos.find((p) => p.exif?.camera)?.exif?.camera;
+        const foundCamera = published.find((p) => !p.youtubeUrl && p.exif?.camera)?.exif?.camera;
         if (foundCamera) album.camera = foundCamera;
       }
       if (!album.lens) {
-        const foundLens = album.photos.find((p) => p.exif?.lens)?.exif?.lens;
+        const foundLens = published.find((p) => !p.youtubeUrl && p.exif?.lens)?.exif?.lens;
         if (foundLens) album.lens = foundLens;
       }
 
@@ -443,7 +468,8 @@ async function syncPhotos(): Promise<void> {
       let squares = 0;
       let maxDim = 0;
 
-      for (const p of album.photos) {
+      for (const p of published) {
+        if (p.youtubeUrl) continue;
         if (p.width && p.width > maxDim) maxDim = p.width;
         if (p.height && p.height > maxDim) maxDim = p.height;
         if (p.aspectRatio === "portrait") portraits++;
@@ -458,14 +484,18 @@ async function syncPhotos(): Promise<void> {
 
       const resStr = maxDim > 0 ? `Tối đa ${maxDim}px` : "Chất lượng gốc";
       const breakdown = statParts.length ? ` (${statParts.join(", ")})` : "";
-      album.stats = `${album.photos.length} ảnh${breakdown} · ${resStr}`;
+      const count = getAlbumMediaCount(published);
+      const summary = formatMediaCount(count, { photo: "ảnh", photos: "ảnh", video: "video", videos: "video" });
+      album.stats = count.photos ? `${summary}${breakdown} · ${resStr}` : summary;
+    } else {
+      delete album.stats;
     }
   }
 
   // 6. Write back to data/source/photos.json
   await fs.writeFile(SOURCE_PHOTOS_JSON, JSON.stringify(albums, null, 2) + "\n", "utf8");
   console.log(`\n💾 Đã lưu cấu trúc dữ liệu vào: data/source/photos.json`);
-  console.log(`📊 Thống kê: Cập nhật thông số ${totalUpdated} ảnh, Thêm mới ${totalNew} ảnh.`);
+  console.log(`📊 Thống kê: Cập nhật thông số ${totalUpdated} ảnh, thêm mới ${totalNew} mục.`);
 
   console.log(`\n💡 Gợi ý tiếp theo: Hãy chạy lệnh dịch tự động để đồng bộ đa ngôn ngữ:`);
   console.log(`   npm run translate\n`);

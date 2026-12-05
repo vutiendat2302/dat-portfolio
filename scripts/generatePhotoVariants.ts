@@ -5,10 +5,17 @@ import sharp from "sharp";
 
 import albums from "@/data/translations/photos.json";
 import type { PhotoPreview, PhotoVariant } from "@/data/types";
+import { getPublishedAlbumMedia, isLocalAlbumImage } from "@/lib/albumMedia";
 
 interface ManifestEntry extends PhotoPreview {
   fingerprint: string;
 }
+
+const publishedAlbums: ReadonlyArray<{
+  slug: string;
+  coverImage?: string;
+  photos: { id: string; src?: string; youtubeUrl?: string }[];
+}> = albums;
 
 const manifestPath = "data/photoVariants.json";
 const outputDirectory = "public/photo-variants";
@@ -83,7 +90,12 @@ async function main(): Promise<void> {
   const previous = await readManifest();
   const manifest: Record<string, ManifestEntry> = {};
   const sources = new Set(
-    albums.flatMap((album) => [album.coverImage, ...album.photos.map((photo) => photo.src)]),
+    publishedAlbums
+      .flatMap((album) => {
+        const media = getPublishedAlbumMedia(album.photos, album.slug);
+        return media.length ? [album.coverImage, ...media.map((photo) => photo.src)] : [];
+      })
+      .filter(isLocalAlbumImage),
   );
   const stale: string[] = [];
 

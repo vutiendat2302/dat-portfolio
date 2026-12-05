@@ -114,7 +114,7 @@ export function PhotoGallery({ albums, locale, dictionary }: PhotoGalleryProps) 
                 key={album.id}
                 album={album}
                 locale={locale}
-                photoCountLabel={t.photoCount}
+                mediaCountLabels={t.mediaCount}
                 viewAlbumLabel={t.viewAlbum}
               />
             ))}

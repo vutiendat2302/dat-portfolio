@@ -7,6 +7,7 @@ import { createPortal } from "react-dom";
 import type { PhotoAlbum, PhotoItem } from "@/data/types";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/types";
+import { getYouTubeEmbedUrl, getYouTubeWatchUrl, parseYouTubeUrl } from "@/lib/youtube";
 
 const emptySubscribe = () => () => {};
 function useIsClient() {
@@ -43,6 +44,8 @@ export function PhotoLightbox({
   onNext,
 }: PhotoLightboxProps) {
   const isClient = useIsClient();
+  const video = parseYouTubeUrl(photo?.youtubeUrl);
+  const isVideo = Boolean(video);
   const [copied, setCopied] = useState(false);
   const [zoom, setZoom] = useState(1);
   const [pan, setPan] = useState({ x: 0, y: 0 });
@@ -84,7 +87,7 @@ export function PhotoLightbox({
   // Google Photos style Wheel Zoom
   useEffect(() => {
     const el = stageRef.current;
-    if (!el) return;
+    if (!el || isVideo) return;
 
     const onWheel = (e: WheelEvent) => {
       e.preventDefault();
@@ -102,7 +105,7 @@ export function PhotoLightbox({
     return () => {
       el.removeEventListener("wheel", onWheel);
     };
-  }, [isClient]);
+  }, [isClient, isVideo]);
 
   // Pan / Drag handling when zoomed in
   useEffect(() => {
@@ -170,6 +173,7 @@ export function PhotoLightbox({
   const photoLocation = photo.location[locale];
   const photoStory = photo.story?.[locale];
   const albumTitle = album.title[locale];
+  const videoAspectRatio = photo.preview.width / photo.preview.height;
 
   const lightboxContent = (
     <div
@@ -200,48 +204,58 @@ export function PhotoLightbox({
         </div>
 
         <div className="flex items-center gap-2 sm:gap-3">
-          {/* Zoom controls: [-] [percentage] [+] */}
-          <div className="flex items-center border border-white/15 bg-white/5 rounded-none text-xs">
-            <button
-              type="button"
-              disabled={zoom <= 1}
-              onClick={() => {
-                setZoom((prev) => {
-                  const next = Math.max(1, +(prev - 0.5).toFixed(2));
-                  if (next === 1) setPan({ x: 0, y: 0 });
-                  return next;
-                });
-              }}
-              className="px-2.5 py-1.5 text-white/80 hover:bg-white/10 hover:text-white disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer"
-              aria-label="Zoom out"
-              title="Zoom out"
+          {video ? (
+            <a
+              href={getYouTubeWatchUrl(video.id, video.isShort)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="whitespace-nowrap border border-white/15 bg-white/5 px-2.5 py-1.5 text-xs font-medium text-white/90 hover:bg-white/10 focus-visible:outline-2"
             >
-              −
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setZoom(1);
-                setPan({ x: 0, y: 0 });
-              }}
-              className="px-2 py-1.5 font-medium text-white/90 hover:bg-white/10 transition-colors border-x border-white/10 cursor-pointer min-w-[52px] text-center"
-              title="Reset zoom (100%)"
-            >
-              {Math.round(zoom * 100)}%
-            </button>
-            <button
-              type="button"
-              disabled={zoom >= 4}
-              onClick={() => {
-                setZoom((prev) => Math.min(4, +(prev + 0.5).toFixed(2)));
-              }}
-              className="px-2.5 py-1.5 text-white/80 hover:bg-white/10 hover:text-white disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer"
-              aria-label="Zoom in"
-              title="Zoom in"
-            >
-              +
-            </button>
-          </div>
+              {labels.openYouTube}
+            </a>
+          ) : (
+            <div className="flex items-center border border-white/15 bg-white/5 rounded-none text-xs">
+              <button
+                type="button"
+                disabled={zoom <= 1}
+                onClick={() => {
+                  setZoom((prev) => {
+                    const next = Math.max(1, +(prev - 0.5).toFixed(2));
+                    if (next === 1) setPan({ x: 0, y: 0 });
+                    return next;
+                  });
+                }}
+                className="px-2.5 py-1.5 text-white/80 hover:bg-white/10 hover:text-white disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer"
+                aria-label={labels.zoomOut}
+                title={labels.zoomOut}
+              >
+                −
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setZoom(1);
+                  setPan({ x: 0, y: 0 });
+                }}
+                className="px-2 py-1.5 font-medium text-white/90 hover:bg-white/10 transition-colors border-x border-white/10 cursor-pointer min-w-[52px] text-center"
+                title="Reset zoom (100%)"
+              >
+                {Math.round(zoom * 100)}%
+              </button>
+              <button
+                type="button"
+                disabled={zoom >= 4}
+                onClick={() => {
+                  setZoom((prev) => Math.min(4, +(prev + 0.5).toFixed(2)));
+                }}
+                className="px-2.5 py-1.5 text-white/80 hover:bg-white/10 hover:text-white disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer"
+                aria-label={labels.zoomIn}
+                title={labels.zoomIn}
+              >
+                +
+              </button>
+            </div>
+          )}
 
           {/* Copy link button */}
           <button
@@ -292,16 +306,17 @@ export function PhotoLightbox({
       </div>
 
       {/* 2. Fullscreen Stage Area (Left: Image Stage, Right: Info Panel) */}
-      <div className="flex-1 h-[calc(100vh-3.5rem)] w-full flex flex-col lg:flex-row overflow-hidden relative">
+      <div className={`relative flex w-full min-h-0 flex-1 flex-col lg:flex-row ${isVideo ? "overflow-y-auto lg:overflow-hidden" : "overflow-hidden"}`}>
         {/* Main Photo Stage (100% fullscreen height, perfectly centered, never shifts) */}
         <div
           ref={stageRef}
-          onMouseDown={handleMouseDown}
-          onClick={handleStageClick}
-          onContextMenu={(e) => e.preventDefault()}
-          onDragStart={(e) => e.preventDefault()}
-          className={`flex-1 h-full relative flex items-center justify-center bg-black overflow-hidden select-none ${
-            zoom > 1
+          onMouseDown={isVideo ? undefined : handleMouseDown}
+          onClick={isVideo ? undefined : handleStageClick}
+          onContextMenu={isVideo ? undefined : (e) => e.preventDefault()}
+          onDragStart={isVideo ? undefined : (e) => e.preventDefault()}
+          className={`relative flex h-full min-w-0 flex-1 items-center justify-center overflow-hidden bg-black select-none ${
+            isVideo ? "min-h-[260px] lg:min-h-0"
+              : zoom > 1
               ? isDragging
                 ? "cursor-grabbing"
                 : "cursor-grab"
@@ -315,7 +330,7 @@ export function PhotoLightbox({
               e.stopPropagation();
               onPrev();
             }}
-            className="absolute left-4 top-1/2 z-20 -translate-y-1/2 rounded-none border border-white/20 bg-black/70 p-3 text-white backdrop-blur-sm transition-all duration-150 hover:bg-white hover:text-black focus-visible:outline-2 cursor-pointer"
+            className={`absolute left-4 z-20 rounded-none border border-white/20 bg-black/70 p-3 text-white backdrop-blur-sm transition-all duration-150 hover:bg-white hover:text-black focus-visible:outline-2 cursor-pointer ${isVideo ? "bottom-1 sm:bottom-auto sm:top-1/2 sm:-translate-y-1/2" : "top-1/2 -translate-y-1/2"}`}
             aria-label={labels.prev}
           >
             <svg
@@ -339,7 +354,7 @@ export function PhotoLightbox({
               e.stopPropagation();
               onNext();
             }}
-            className="absolute right-4 top-1/2 z-20 -translate-y-1/2 rounded-none border border-white/20 bg-black/70 p-3 text-white backdrop-blur-sm transition-all duration-150 hover:bg-white hover:text-black focus-visible:outline-2 cursor-pointer"
+            className={`absolute right-4 z-20 rounded-none border border-white/20 bg-black/70 p-3 text-white backdrop-blur-sm transition-all duration-150 hover:bg-white hover:text-black focus-visible:outline-2 cursor-pointer ${isVideo ? "bottom-1 sm:bottom-auto sm:top-1/2 sm:-translate-y-1/2" : "top-1/2 -translate-y-1/2"}`}
             aria-label={labels.next}
           >
             <svg
@@ -356,40 +371,56 @@ export function PhotoLightbox({
             </svg>
           </button>
 
-          {/* Scalable & Pannable Photo Wrapper (Download-protected) */}
-          <div
-            style={{
-              transform: `translate3d(${pan.x}px, ${pan.y}px, 0) scale(${zoom})`,
-              transition: isDragging ? "none" : "transform 0.15s ease-out",
-            }}
-            className="grid h-full w-full grid-cols-1 grid-rows-1 pointer-events-none select-none p-4 sm:p-8"
-          >
-            {originalStatus !== "loaded" ? (
+          {video ? (
+            <div className="grid size-full min-w-0 place-items-center [container-type:size] px-4 pt-2 pb-14 sm:px-16 sm:py-8">
+              <iframe
+                src={getYouTubeEmbedUrl(video.id)}
+                title={photoTitle}
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowFullScreen
+                referrerPolicy="strict-origin-when-cross-origin"
+                className="min-h-[min(200px,100cqh)] min-w-[min(200px,100cqw)] border-0"
+                style={{
+                  width: `min(100cqw, calc(100cqh * ${videoAspectRatio}))`,
+                  height: `min(100cqh, calc(100cqw / ${videoAspectRatio}))`,
+                }}
+              />
+            </div>
+          ) : (
+            <div
+              style={{
+                transform: `translate3d(${pan.x}px, ${pan.y}px, 0) scale(${zoom})`,
+                transition: isDragging ? "none" : "transform 0.15s ease-out",
+              }}
+              className="grid h-full w-full grid-cols-1 grid-rows-1 pointer-events-none select-none p-4 sm:p-8"
+            >
+              {originalStatus !== "loaded" ? (
+                <Image
+                  src={previewSrc}
+                  alt=""
+                  width={photo.preview.width}
+                  height={photo.preview.height}
+                  unoptimized
+                  loading="eager"
+                  draggable={false}
+                  className="col-start-1 row-start-1 size-full min-h-0 object-contain"
+                />
+              ) : null}
               <Image
-                src={previewSrc}
-                alt=""
+                src={photo.src}
+                alt={photoTitle}
                 width={photo.preview.width}
                 height={photo.preview.height}
                 unoptimized
                 loading="eager"
+                fetchPriority="high"
                 draggable={false}
-                className="col-start-1 row-start-1 size-full min-h-0 object-contain"
+                onLoad={() => setOriginalStatus("loaded")}
+                onError={() => setOriginalStatus("failed")}
+                className={`col-start-1 row-start-1 size-full min-h-0 object-contain ${originalStatus === "loaded" ? "" : "opacity-0"}`}
               />
-            ) : null}
-            <Image
-              src={photo.src}
-              alt={photoTitle}
-              width={photo.preview.width}
-              height={photo.preview.height}
-              unoptimized
-              loading="eager"
-              fetchPriority="high"
-              draggable={false}
-              onLoad={() => setOriginalStatus("loaded")}
-              onError={() => setOriginalStatus("failed")}
-              className={`col-start-1 row-start-1 size-full min-h-0 object-contain ${originalStatus === "loaded" ? "" : "opacity-0"}`}
-            />
-          </div>
+            </div>
+          )}
           {originalStatus === "failed" ? (
             <p role="status" className="absolute bottom-4 z-10 rounded bg-black/80 px-3 py-2 text-sm text-white">
               {labels.loadError}
