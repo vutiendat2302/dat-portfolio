@@ -37,7 +37,7 @@ export default async function HomePage({ params }: HomePageProps) {
           <div id="latest-posts-title"><SectionHeading title={dictionary.sections.writing.title} description={dictionary.sections.writing.description} /></div>
           <Link
             href={localePath(locale, "/blog")}
-            className="group inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg border border-border bg-surface px-3.5 py-2 text-xs sm:text-sm font-medium text-foreground shadow-2xs transition-all duration-150 hover:border-accent hover:text-accent hover:bg-surface-soft focus-visible:outline-2 focus-visible:outline-offset-2 w-fit cursor-pointer sm:mt-1"
+            className="group inline-flex shrink-0 items-center justify-center gap-1.5 rounded border border-border bg-surface px-3.5 py-2 text-xs sm:text-sm font-medium text-foreground transition-colors duration-150 ease-out hover:border-border-strong hover:bg-surface-soft hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 w-fit cursor-pointer sm:mt-1"
           >
             <span>{dictionary.sections.writing.all}</span>
             <span
@@ -68,7 +68,7 @@ export default async function HomePage({ params }: HomePageProps) {
           </div>
           <Link
             href={localePath(locale, "/projects")}
-            className="group inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg border border-border bg-surface px-3.5 py-2 text-xs sm:text-sm font-medium text-foreground shadow-2xs transition-all duration-150 hover:border-accent hover:text-accent hover:bg-surface-soft focus-visible:outline-2 focus-visible:outline-offset-2 w-fit cursor-pointer sm:mt-1"
+            className="group inline-flex shrink-0 items-center justify-center gap-1.5 rounded border border-border bg-surface px-3.5 py-2 text-xs sm:text-sm font-medium text-foreground transition-colors duration-150 ease-out hover:border-border-strong hover:bg-surface-soft hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 w-fit cursor-pointer sm:mt-1"
           >
             <span>{dictionary.sections.projects.all}</span>
             <span

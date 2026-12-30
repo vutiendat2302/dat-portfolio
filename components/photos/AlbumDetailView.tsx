@@ -137,7 +137,7 @@ export function AlbumDetailView({
               ? "/photos?tab=everyone"
               : "/photos?tab=me",
           )}
-          className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg border border-border bg-surface px-3.5 py-2 text-xs sm:text-sm font-medium text-foreground shadow-2xs transition-all duration-150 hover:border-accent hover:text-accent hover:bg-surface-soft focus-visible:outline-2 focus-visible:outline-offset-2 w-fit cursor-pointer"
+          className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded border border-border bg-surface px-3.5 py-2 text-xs sm:text-sm font-medium text-foreground transition-colors duration-150 ease-out hover:border-border-strong hover:bg-surface-soft hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 w-fit cursor-pointer"
         >
           <span aria-hidden="true">←</span>
           <span>{t.back}</span>
@@ -297,7 +297,7 @@ export function AlbumDetailView({
           {prevAlbum ? (
             <Link
               href={localePath(locale, `/photos/${prevAlbum.slug}`)}
-              className="group flex flex-col border border-border bg-surface p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-border-strong rounded-none"
+              className="group flex flex-col border border-border bg-surface p-4 transition-colors duration-150 ease-out hover:border-border-strong hover:bg-surface-soft/50 rounded-none"
             >
               <span className="text-xs text-muted">
                 ‹ {t.prevAlbum}
@@ -320,7 +320,7 @@ export function AlbumDetailView({
           {nextAlbum ? (
             <Link
               href={localePath(locale, `/photos/${nextAlbum.slug}`)}
-              className="group flex flex-col text-right border border-border bg-surface p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-border-strong rounded-none"
+              className="group flex flex-col text-right border border-border bg-surface p-4 transition-colors duration-150 ease-out hover:border-border-strong hover:bg-surface-soft/50 rounded-none"
             >
               <span className="text-xs text-muted">
                 {t.nextAlbum} ›

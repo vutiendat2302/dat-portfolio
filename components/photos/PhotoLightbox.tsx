@@ -194,9 +194,9 @@ export function PhotoLightbox({
       aria-label={photoTitle}
     >
       {/* 1. Fixed Top Bar (Always at y=0, height 56px, covering 100% width) */}
-      <div className="flex h-14 w-full shrink-0 items-center justify-between border-b border-white/10 bg-black/95 px-4 sm:px-6 backdrop-blur-md z-30 text-white">
-        <div className="truncate text-xs sm:text-sm text-white/70">
-          <span className="font-medium text-white">{albumTitle}</span>
+      <div className="flex h-14 w-full shrink-0 items-center justify-between border-b border-[#304B67] bg-[#081830] px-4 sm:px-6 z-30 text-[#F8FBFC]">
+        <div className="truncate text-xs sm:text-sm text-[#B8CFDF]">
+          <span className="font-medium text-[#F8FBFC]">{albumTitle}</span>
           <span className="mx-2">·</span>
           <span>
             {currentIndex + 1} / {totalPhotos}
@@ -209,12 +209,12 @@ export function PhotoLightbox({
               href={getYouTubeWatchUrl(video.id, video.isShort)}
               target="_blank"
               rel="noopener noreferrer"
-              className="whitespace-nowrap border border-white/15 bg-white/5 px-2.5 py-1.5 text-xs font-medium text-white/90 hover:bg-white/10 focus-visible:outline-2"
+              className="whitespace-nowrap rounded border border-[#304B67] bg-[#102641] px-2.5 py-1.5 text-xs font-medium text-[#F8FBFC] transition-colors duration-150 hover:border-[#96DCEC] hover:text-[#96DCEC] focus-visible:outline-2"
             >
               {labels.openYouTube}
             </a>
           ) : (
-            <div className="flex items-center border border-white/15 bg-white/5 rounded-none text-xs">
+            <div className="flex items-center rounded border border-[#304B67] bg-[#102641] text-xs">
               <button
                 type="button"
                 disabled={zoom <= 1}
@@ -225,7 +225,7 @@ export function PhotoLightbox({
                     return next;
                   });
                 }}
-                className="px-2.5 py-1.5 text-white/80 hover:bg-white/10 hover:text-white disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer"
+                className="px-2.5 py-1.5 text-[#B8CFDF] hover:bg-[#152E4D] hover:text-[#F8FBFC] disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer"
                 aria-label={labels.zoomOut}
                 title={labels.zoomOut}
               >
@@ -237,7 +237,7 @@ export function PhotoLightbox({
                   setZoom(1);
                   setPan({ x: 0, y: 0 });
                 }}
-                className="px-2 py-1.5 font-medium text-white/90 hover:bg-white/10 transition-colors border-x border-white/10 cursor-pointer min-w-[52px] text-center"
+                className="px-2 py-1.5 font-medium text-[#F8FBFC] hover:bg-[#152E4D] transition-colors border-x border-[#304B67] cursor-pointer min-w-[52px] text-center"
                 title="Reset zoom (100%)"
               >
                 {Math.round(zoom * 100)}%
@@ -248,7 +248,7 @@ export function PhotoLightbox({
                 onClick={() => {
                   setZoom((prev) => Math.min(4, +(prev + 0.5).toFixed(2)));
                 }}
-                className="px-2.5 py-1.5 text-white/80 hover:bg-white/10 hover:text-white disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer"
+                className="px-2.5 py-1.5 text-[#B8CFDF] hover:bg-[#152E4D] hover:text-[#F8FBFC] disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer"
                 aria-label={labels.zoomIn}
                 title={labels.zoomIn}
               >
@@ -261,12 +261,12 @@ export function PhotoLightbox({
           <button
             type="button"
             onClick={handleCopyLink}
-            className="inline-flex items-center gap-1.5 rounded-none border border-white/15 bg-white/5 px-2.5 py-1.5 text-xs font-medium text-white/80 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-2 cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded border border-[#304B67] bg-[#102641] px-2.5 py-1.5 text-xs font-medium text-[#B8CFDF] transition-colors duration-150 hover:border-[#96DCEC] hover:text-[#F8FBFC] focus-visible:outline-2 cursor-pointer"
             title={copied ? labels.copied : labels.copyLink}
           >
             <svg
               className="size-4 shrink-0 fill-none stroke-current"
-              strokeWidth="2"
+              strokeWidth="1.75"
               viewBox="0 0 24 24"
               aria-hidden="true"
             >
@@ -281,16 +281,16 @@ export function PhotoLightbox({
             </span>
           </button>
 
-          {/* Close button with prominent hover background effect (hover: back) */}
+          {/* Close button with Arctic Blue primary hover */}
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex items-center gap-1.5 rounded-none border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-medium text-white transition-all duration-150 hover:bg-white hover:text-black hover:border-white focus-visible:outline-2 cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded border border-[#304B67] bg-[#102641] px-3 py-1.5 text-xs font-medium text-[#F8FBFC] transition-colors duration-150 hover:bg-[#96DCEC] hover:text-[#30485A] hover:border-[#96DCEC] focus-visible:outline-2 cursor-pointer"
             title={labels.close}
           >
             <svg
               className="size-4 shrink-0 fill-none stroke-current"
-              strokeWidth="2"
+              strokeWidth="1.75"
               viewBox="0 0 24 24"
               aria-hidden="true"
             >
@@ -330,7 +330,7 @@ export function PhotoLightbox({
               e.stopPropagation();
               onPrev();
             }}
-            className={`absolute left-4 z-20 rounded-none border border-white/20 bg-black/70 p-3 text-white backdrop-blur-sm transition-all duration-150 hover:bg-white hover:text-black focus-visible:outline-2 cursor-pointer ${isVideo ? "bottom-1 sm:bottom-auto sm:top-1/2 sm:-translate-y-1/2" : "top-1/2 -translate-y-1/2"}`}
+            className={`absolute left-4 z-20 rounded border border-[#304B67] bg-[#081830]/85 p-3 text-[#F8FBFC] transition-colors duration-150 hover:bg-[#96DCEC] hover:text-[#30485A] hover:border-[#96DCEC] focus-visible:outline-2 cursor-pointer ${isVideo ? "bottom-1 sm:bottom-auto sm:top-1/2 sm:-translate-y-1/2" : "top-1/2 -translate-y-1/2"}`}
             aria-label={labels.prev}
           >
             <svg
@@ -354,7 +354,7 @@ export function PhotoLightbox({
               e.stopPropagation();
               onNext();
             }}
-            className={`absolute right-4 z-20 rounded-none border border-white/20 bg-black/70 p-3 text-white backdrop-blur-sm transition-all duration-150 hover:bg-white hover:text-black focus-visible:outline-2 cursor-pointer ${isVideo ? "bottom-1 sm:bottom-auto sm:top-1/2 sm:-translate-y-1/2" : "top-1/2 -translate-y-1/2"}`}
+            className={`absolute right-4 z-20 rounded border border-[#304B67] bg-[#081830]/85 p-3 text-[#F8FBFC] transition-colors duration-150 hover:bg-[#96DCEC] hover:text-[#30485A] hover:border-[#96DCEC] focus-visible:outline-2 cursor-pointer ${isVideo ? "bottom-1 sm:bottom-auto sm:top-1/2 sm:-translate-y-1/2" : "top-1/2 -translate-y-1/2"}`}
             aria-label={labels.next}
           >
             <svg
@@ -428,14 +428,14 @@ export function PhotoLightbox({
           ) : null}
         </div>
 
-        {/* Right Sidebar Info Panel (Fixed consistent width, always stable) */}
-        <div className="w-full lg:w-[360px] xl:w-[400px] shrink-0 border-t lg:border-t-0 lg:border-l border-white/10 bg-[#0c0d10] p-5 sm:p-6 overflow-y-auto flex flex-col gap-5 text-white z-20">
+        {/* Right Sidebar Info Panel (Midnight Navy Arctic Blue chrome) */}
+        <div className="w-full lg:w-[360px] xl:w-[400px] shrink-0 border-t lg:border-t-0 lg:border-l border-[#304B67] bg-[#081830] p-5 sm:p-6 overflow-y-auto flex flex-col gap-5 text-[#F8FBFC] z-20">
           {/* Header info */}
           <div>
-            <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-white">
+            <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-[#F8FBFC]">
               {photoTitle}
             </h2>
-            <div className="mt-1 text-xs text-white/70">
+            <div className="mt-1 text-xs text-[#B8CFDF]">
               <time>{photo.date}</time>
               {photoLocation ? <span> · {photoLocation}</span> : null}
             </div>
@@ -443,52 +443,52 @@ export function PhotoLightbox({
 
           {/* Story / Description */}
           {photoStory ? (
-            <p className="text-sm leading-relaxed text-white/80">
+            <p className="text-sm leading-relaxed text-[#B8CFDF]">
               {photoStory}
             </p>
           ) : null}
 
           {/* Camera / EXIF Specs */}
           {photo.exif && Object.values(photo.exif).some(Boolean) ? (
-            <div className="border-t border-white/10 pt-4">
-              <h3 className="text-xs font-semibold text-white/90 mb-3">
+            <div className="border-t border-[#304B67] pt-4">
+              <h3 className="text-xs font-semibold text-[#96DCEC] mb-3">
                 {labels.specs}
               </h3>
               <dl className="grid grid-cols-[90px_1fr] sm:grid-cols-[100px_1fr] gap-x-2 gap-y-2 text-xs sm:text-sm">
                 {photo.exif.camera ? (
                   <>
-                    <dt className="text-white/60">{labels.camera}</dt>
-                    <dd className="text-white">{photo.exif.camera}</dd>
+                    <dt className="text-[#85A4BB]">{labels.camera}</dt>
+                    <dd className="text-[#F8FBFC]">{photo.exif.camera}</dd>
                   </>
                 ) : null}
                 {photo.exif.lens ? (
                   <>
-                    <dt className="text-white/60">{labels.lens}</dt>
-                    <dd className="text-white">{photo.exif.lens}</dd>
+                    <dt className="text-[#85A4BB]">{labels.lens}</dt>
+                    <dd className="text-[#F8FBFC]">{photo.exif.lens}</dd>
                   </>
                 ) : null}
                 {photo.exif.aperture ? (
                   <>
-                    <dt className="text-white/60">{labels.aperture}</dt>
-                    <dd className="text-white">{photo.exif.aperture}</dd>
+                    <dt className="text-[#85A4BB]">{labels.aperture}</dt>
+                    <dd className="text-[#F8FBFC]">{photo.exif.aperture}</dd>
                   </>
                 ) : null}
                 {photo.exif.shutterSpeed ? (
                   <>
-                    <dt className="text-white/60">{labels.shutter}</dt>
-                    <dd className="text-white">{photo.exif.shutterSpeed}</dd>
+                    <dt className="text-[#85A4BB]">{labels.shutter}</dt>
+                    <dd className="text-[#F8FBFC]">{photo.exif.shutterSpeed}</dd>
                   </>
                 ) : null}
                 {photo.exif.iso ? (
                   <>
-                    <dt className="text-white/60">{labels.iso}</dt>
-                    <dd className="text-white">{photo.exif.iso}</dd>
+                    <dt className="text-[#85A4BB]">{labels.iso}</dt>
+                    <dd className="text-[#F8FBFC]">{photo.exif.iso}</dd>
                   </>
                 ) : null}
                 {photo.exif.focalLength ? (
                   <>
-                    <dt className="text-white/60">{labels.focalLength}</dt>
-                    <dd className="text-white">{photo.exif.focalLength}</dd>
+                    <dt className="text-[#85A4BB]">{labels.focalLength}</dt>
+                    <dd className="text-[#F8FBFC]">{photo.exif.focalLength}</dd>
                   </>
                 ) : null}
               </dl>
@@ -497,21 +497,21 @@ export function PhotoLightbox({
 
           {/* Extra Info */}
           {photo.extra && Object.values(photo.extra).some(Boolean) ? (
-            <div className="border-t border-white/10 pt-4">
-              <h3 className="text-xs font-semibold text-white/90 mb-3">
+            <div className="border-t border-[#304B67] pt-4">
+              <h3 className="text-xs font-semibold text-[#96DCEC] mb-3">
                 {labels.extra}
               </h3>
               <dl className="grid grid-cols-[90px_1fr] sm:grid-cols-[100px_1fr] gap-x-2 gap-y-2 text-xs sm:text-sm">
                 {photo.extra.software ? (
                   <>
-                    <dt className="text-white/60">{labels.software}</dt>
-                    <dd className="text-white">{photo.extra.software}</dd>
+                    <dt className="text-[#85A4BB]">{labels.software}</dt>
+                    <dd className="text-[#F8FBFC]">{photo.extra.software}</dd>
                   </>
                 ) : null}
                 {photo.extra.dimensions ? (
                   <>
-                    <dt className="text-white/60">{labels.dimensions}</dt>
-                    <dd className="text-white">{photo.extra.dimensions}</dd>
+                    <dt className="text-[#85A4BB]">{labels.dimensions}</dt>
+                    <dd className="text-[#F8FBFC]">{photo.extra.dimensions}</dd>
                   </>
                 ) : null}
               </dl>

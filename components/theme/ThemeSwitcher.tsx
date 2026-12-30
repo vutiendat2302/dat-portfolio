@@ -39,7 +39,7 @@ export function ThemeSwitcher({ labels, compact = false }: ThemeSwitcherProps) {
         onChange={(event) => setTheme(event.target.value)}
         disabled={!mounted}
         aria-label={`${labels.label}: ${currentThemeLabel}`}
-        className="h-11 min-w-24 rounded-md border border-border bg-surface px-3 text-sm text-foreground transition-colors hover:border-border-strong focus-visible:outline-2 focus-visible:outline-offset-2 md:h-9 md:min-w-20 md:text-xs"
+        className="h-11 min-w-24 rounded border border-border-strong/70 bg-surface px-3 text-sm text-foreground transition-colors duration-150 ease-out hover:border-border-strong hover:bg-surface-soft focus-visible:border-focus focus-visible:bg-accent-soft/60 focus-visible:outline-none md:h-9 md:min-w-20 md:text-xs"
       >
         <option value="light">☀ {labels.light}</option>
         <option value="dark">☾ {labels.dark}</option>

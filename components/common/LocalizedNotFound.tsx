@@ -19,7 +19,7 @@ export function LocalizedNotFound() {
         <p className="font-mono text-xs uppercase tracking-[0.18em] text-subtle">{dictionary.notFound.label}</p>
         <h1 className="mt-4 text-4xl font-medium tracking-[-0.04em] text-foreground sm:text-6xl">{dictionary.notFound.title}</h1>
         <p className="mx-auto mt-5 max-w-lg leading-7 text-muted">{dictionary.notFound.description}</p>
-        <Link href={localePath(locale)} className="mt-8 inline-block rounded-md bg-primary px-5 py-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-4">{dictionary.notFound.home}</Link>
+        <Link href={localePath(locale)} className="mt-8 inline-block rounded bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-colors duration-150 ease-out hover:bg-primary-hover active:bg-primary-active focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:underline">{dictionary.notFound.home}</Link>
       </div>
     </Container>
   );

@@ -11,7 +11,7 @@ export function InterestList({ locale }: InterestListProps) {
       {simpleInterests.map((item) => (
         <span
           key={item.name[locale]}
-          className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium text-foreground shadow-2xs transition-colors hover:border-accent hover:text-accent"
+          className="inline-flex items-center gap-2 rounded border border-border bg-surface px-4 py-2 text-sm font-medium text-foreground transition-colors duration-150 ease-out hover:border-border-strong hover:bg-surface-soft hover:text-accent"
         >
           <span className="text-base select-none" aria-hidden="true">
             {item.emoji}

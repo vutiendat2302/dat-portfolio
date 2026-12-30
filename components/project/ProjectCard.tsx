@@ -19,28 +19,23 @@ export function ProjectCard({ project, locale, dictionary }: ProjectCardProps) {
     <article className="h-full">
       <Link
         href={projectPath}
-        className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-border/80 bg-surface p-4 sm:p-4.5 transition-all duration-300 ease-out hover:-translate-y-4 hover:border-accent/40 hover:bg-surface-soft/40 hover:shadow-xl hover:shadow-accent/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent cursor-pointer"
+        className="group relative flex h-full flex-col justify-between overflow-hidden rounded border border-border bg-surface p-4 sm:p-4.5 transition-colors duration-150 ease-out hover:border-border-strong hover:bg-surface-soft/50 focus-visible:outline-2 focus-visible:outline-offset-2 cursor-pointer"
       >
         <div>
           {/* Thumbnail / Cover Container */}
-          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-border/60 bg-surface-soft flex items-center justify-center">
+          <div className="relative aspect-[16/10] w-full overflow-hidden rounded border border-border bg-surface-soft flex items-center justify-center">
             {project.image ? (
               <Image
                 src={project.image}
                 alt={project.imageAlt?.[locale] || project.title[locale]}
                 fill
                 unoptimized
-                className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                className="object-cover"
               />
             ) : (
-              <div className="relative flex size-full items-center justify-center bg-gradient-to-br from-surface to-surface-soft">
-                {/* Subtle radial glow */}
-                <div
-                  className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(59,130,246,0.08)_0%,transparent_70%)]"
-                  aria-hidden="true"
-                />
+              <div className="relative flex size-full items-center justify-center bg-surface-soft">
                 {/* Center icon emblem */}
-                <div className="relative flex size-12 items-center justify-center rounded-2xl border border-border/80 bg-surface/90 text-muted shadow-2xs transition-all duration-300 group-hover:scale-110 group-hover:border-accent/40 group-hover:text-accent">
+                <div className="relative flex size-12 items-center justify-center rounded border border-border bg-surface text-muted transition-colors duration-150 ease-out group-hover:border-border-strong group-hover:text-accent">
                   <svg
                     className="size-6 fill-none stroke-current"
                     strokeWidth="1.75"
@@ -60,7 +55,7 @@ export function ProjectCard({ project, locale, dictionary }: ProjectCardProps) {
 
           {/* Title & Summary */}
           <div className="mt-3.5">
-            <h3 className="text-base sm:text-lg font-semibold tracking-tight text-foreground leading-snug transition-colors duration-200 group-hover:text-accent line-clamp-2">
+            <h3 className="text-base sm:text-lg font-semibold tracking-tight text-foreground leading-snug transition-colors duration-150 group-hover:text-accent line-clamp-2">
               {project.title[locale]}
             </h3>
             <p className="mt-2 text-sm text-muted leading-relaxed line-clamp-2">
@@ -70,7 +65,7 @@ export function ProjectCard({ project, locale, dictionary }: ProjectCardProps) {
         </div>
 
         {/* Bottom row: Thời gian dự án & Xem dự án */}
-        <div className="mt-4 flex items-center justify-between border-t border-border/50 pt-3 text-xs sm:text-sm">
+        <div className="mt-4 flex items-center justify-between border-t border-border pt-3 text-xs sm:text-sm">
           {project.period ? (
             <span className="text-subtle font-normal">{project.period}</span>
           ) : (
@@ -79,7 +74,7 @@ export function ProjectCard({ project, locale, dictionary }: ProjectCardProps) {
           <span className="inline-flex items-center gap-1 font-medium text-foreground transition-colors group-hover:text-accent">
             <span>{dictionary.project.viewProject}</span>
             <span
-              className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              className="transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
               aria-hidden="true"
             >
               ↗

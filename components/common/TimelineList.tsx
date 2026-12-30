@@ -49,7 +49,7 @@ export function TimelineList({ items, emptyMessage, locale }: TimelineListProps)
                   {item.title[locale]}
                 </h3>
                 {item.gpa ? (
-                  <span className="inline-flex items-center rounded-md border border-accent/30 bg-accent/10 px-2.5 py-0.5 font-mono text-xs font-medium text-accent">
+                  <span className="inline-flex items-center rounded border border-info-ink/20 bg-info-bg px-2.5 py-0.5 font-mono text-xs font-medium text-info-ink">
                     GPA: {item.gpa}
                   </span>
                 ) : null}
@@ -61,7 +61,7 @@ export function TimelineList({ items, emptyMessage, locale }: TimelineListProps)
 
               {/* Dự án liên quan (nếu có) */}
               {item.projectName ? (
-                <div className="rounded-lg border border-border/70 bg-surface-soft/40 p-4">
+                <div className="rounded border border-border bg-surface-soft p-4">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="text-xs font-semibold uppercase tracking-wider text-subtle">
                       {locale === "vi" ? "Dự án:" : locale === "en" ? "Project:" : "專案:"}
@@ -87,7 +87,7 @@ export function TimelineList({ items, emptyMessage, locale }: TimelineListProps)
                       {item.technologies.map((tech) => (
                         <span
                           key={tech}
-                          className="rounded-md border border-border bg-surface px-2 py-0.5 font-mono text-[11px] text-foreground/80 shadow-2xs"
+                          className="rounded border border-border bg-surface px-2 py-0.5 font-mono text-[11px] text-foreground/85"
                         >
                           {tech}
                         </span>
@@ -111,7 +111,7 @@ export function TimelineList({ items, emptyMessage, locale }: TimelineListProps)
 
               {/* Môn học liên quan trong học vấn */}
               {item.coursework ? (
-                <div className="rounded-lg border border-border/70 bg-surface-soft/40 p-4 text-xs sm:text-sm text-foreground/85 leading-relaxed">
+                <div className="rounded border border-border bg-surface-soft p-4 text-xs sm:text-sm text-foreground/85 leading-relaxed">
                   <span className="font-semibold text-foreground">
                     {locale === "vi"
                       ? "Môn học tiêu biểu: "

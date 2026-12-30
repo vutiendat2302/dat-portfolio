@@ -137,7 +137,7 @@ export default async function ContactPage({ params }: ContactPageProps) {
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2 rounded-md border border-border bg-surface px-4 py-2.5 text-xs sm:text-sm font-medium text-foreground transition-all duration-150 hover:border-accent hover:text-accent hover:bg-surface-soft shadow-2xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                className="group inline-flex items-center gap-2 rounded border border-border bg-surface px-4 py-2.5 text-xs sm:text-sm font-medium text-foreground transition-colors duration-150 ease-out hover:border-border-strong hover:bg-surface-soft hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2"
                 aria-label={link.label}
               >
                 {getSocialIcon(link.label)}

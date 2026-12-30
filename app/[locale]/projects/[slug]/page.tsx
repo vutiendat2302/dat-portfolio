@@ -51,7 +51,7 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
 
             <Link
               href={localePath(locale, "/projects")}
-              className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg border border-border bg-surface px-3.5 py-2 text-xs sm:text-sm font-medium text-foreground shadow-2xs transition-all duration-150 hover:border-accent hover:text-accent hover:bg-surface-soft focus-visible:outline-2 focus-visible:outline-offset-2 w-fit cursor-pointer self-start sm:self-auto"
+              className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded border border-border bg-surface px-3.5 py-2 text-xs sm:text-sm font-medium text-foreground transition-colors duration-150 ease-out hover:border-border-strong hover:bg-surface-soft hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 w-fit cursor-pointer self-start sm:self-auto"
             >
               <span aria-hidden="true">←</span>
               <span>{dictionary.project.back}</span>
@@ -65,15 +65,15 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
 
           {/* Project Status Badge */}
           <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs sm:text-sm text-subtle font-normal">
-            <span className="inline-flex items-center gap-1.5 rounded-md border border-border bg-surface px-2.5 py-1 text-xs font-mono uppercase tracking-wider text-muted">
-              <span className="size-1.5 rounded-full bg-accent" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1.5 rounded border border-info-ink/20 bg-info-bg px-2.5 py-1 text-xs font-mono uppercase tracking-wider text-info-ink">
+              <span className="size-1.5 rounded-full bg-info-ink" aria-hidden="true" />
               {project.status[locale]}
             </span>
           </div>
         </header>
 
         {project.image && project.imageAlt ? (
-          <div className="mt-10 overflow-hidden rounded-xl border border-border bg-surface-soft shadow-xs">
+          <div className="mt-10 overflow-hidden rounded border border-border bg-surface-soft">
             <Image
               src={project.image}
               alt={project.imageAlt[locale]}
@@ -111,7 +111,7 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
             {project.technologies.map((technology) => (
               <span
                 key={technology}
-                className="inline-flex items-center rounded-md border border-border/80 bg-surface px-2.5 py-1 text-xs font-mono text-foreground/85"
+                className="inline-flex items-center rounded border border-border bg-surface px-2.5 py-1 text-xs font-mono text-foreground"
               >
                 {technology}
               </span>
@@ -125,7 +125,7 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
               href={project.repositoryUrl}
               target="_blank"
               rel="noreferrer"
-              className="group inline-flex items-center justify-center gap-2 rounded-md bg-primary px-5 py-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-4 w-full sm:w-auto"
+              className="group inline-flex items-center justify-center gap-2 rounded bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-colors duration-150 ease-out hover:bg-primary-hover active:bg-primary-active focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:underline w-full sm:w-auto"
             >
               {dictionary.project.sourceCode}{" "}
               <span className="transition-transform group-hover:translate-x-1" aria-hidden="true">
@@ -138,7 +138,7 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
               href={project.liveUrl}
               target="_blank"
               rel="noreferrer"
-              className="group inline-flex items-center justify-center gap-2 rounded-md border border-border-strong bg-surface px-5 py-3 text-sm font-medium text-foreground transition-colors hover:border-foreground focus-visible:outline-2 focus-visible:outline-offset-4 w-full sm:w-auto"
+              className="group inline-flex items-center justify-center gap-2 rounded border border-border-strong/70 bg-surface px-5 py-3 text-sm font-medium text-foreground transition-colors duration-150 ease-out hover:border-border-strong hover:bg-surface-soft hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 w-full sm:w-auto"
             >
               {dictionary.project.liveWebsite}{" "}
               <span className="transition-transform group-hover:translate-x-1" aria-hidden="true">

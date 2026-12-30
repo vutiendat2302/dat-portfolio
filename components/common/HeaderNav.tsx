@@ -50,11 +50,11 @@ export function HeaderNav({ items, locale, ariaLabel }: HeaderNavProps) {
                   href={item.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="group relative flex items-center gap-1 rounded-md px-3 py-1.5 text-sm font-medium text-muted transition-all duration-200 hover:bg-surface-soft hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2"
+                  className="group relative flex items-center gap-1 rounded px-3 py-1.5 text-sm font-medium text-muted transition-colors duration-150 ease-out hover:bg-surface-soft hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2"
                 >
                   <span>{item.label}</span>
                   <span
-                    className="text-xs transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                    className="text-xs transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                     aria-hidden="true"
                   >
                     ↗
@@ -68,9 +68,9 @@ export function HeaderNav({ items, locale, ariaLabel }: HeaderNavProps) {
             <li key={item.href}>
               <Link
                 href={item.href}
-                className={`relative rounded-md px-3 py-1.5 text-sm font-medium transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 ${
+                className={`relative rounded px-3 py-1.5 text-sm font-medium transition-colors duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 ${
                   active
-                    ? "bg-accent-soft/80 font-semibold text-accent shadow-xs dark:bg-accent/15 dark:text-accent-hover"
+                    ? "bg-accent-soft font-semibold text-accent"
                     : "text-muted hover:bg-surface-soft hover:text-foreground"
                 }`}
                 aria-current={active ? "page" : undefined}
@@ -78,7 +78,7 @@ export function HeaderNav({ items, locale, ariaLabel }: HeaderNavProps) {
                 {item.label}
                 {active && (
                   <span
-                    className="absolute inset-x-2.5 -bottom-1 h-0.5 rounded-full bg-accent"
+                    className="absolute inset-x-2.5 -bottom-1 h-0.5 rounded-full bg-primary"
                     aria-hidden="true"
                   />
                 )}

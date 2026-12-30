@@ -37,11 +37,11 @@ export function Hero({ locale, dictionary }: HeroProps) {
           <div className="mt-7 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
             <Link
               href={localePath(locale, "/projects")}
-              className="group inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-medium text-primary-foreground shadow-2xs transition-all duration-150 hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-4"
+              className="group inline-flex items-center justify-center gap-2 rounded bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-colors duration-150 ease-out hover:bg-primary-hover active:bg-primary-active focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:underline"
             >
               <svg
                 className="size-4 shrink-0 fill-none stroke-current"
-                strokeWidth="2"
+                strokeWidth="1.75"
                 viewBox="0 0 24 24"
                 aria-hidden="true"
               >
@@ -53,7 +53,7 @@ export function Hero({ locale, dictionary }: HeroProps) {
               </svg>
               <span>{dictionary.hero.exploreWork}</span>
               <span
-                className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                className="transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                 aria-hidden="true"
               >
                 ↗
@@ -62,11 +62,11 @@ export function Hero({ locale, dictionary }: HeroProps) {
 
             <Link
               href={localePath(locale, "/blog")}
-              className="group inline-flex items-center justify-center gap-2 rounded-lg border border-border bg-surface px-5 py-3 text-sm font-medium text-foreground shadow-2xs transition-all duration-150 hover:border-accent hover:text-accent hover:bg-surface-soft focus-visible:outline-2 focus-visible:outline-offset-4"
+              className="group inline-flex items-center justify-center gap-2 rounded border border-border-strong/70 bg-surface px-5 py-3 text-sm font-medium text-foreground transition-colors duration-150 ease-out hover:border-border-strong hover:bg-surface-soft hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2"
             >
               <svg
                 className="size-4 shrink-0 fill-none stroke-current"
-                strokeWidth="2"
+                strokeWidth="1.75"
                 viewBox="0 0 24 24"
                 aria-hidden="true"
               >
@@ -82,15 +82,15 @@ export function Hero({ locale, dictionary }: HeroProps) {
         </div>
 
         <div className="order-1 mx-auto w-full max-w-64 sm:max-w-72 lg:order-2 lg:max-w-md">
-          <div className="group relative aspect-square overflow-hidden rounded-[2rem] border border-border-strong bg-surface p-2 shadow-sm transition-all duration-300 hover:border-accent/40 hover:shadow-md sm:p-2.5">
-            <div className="relative h-full w-full overflow-hidden rounded-[1.6rem]">
+          <div className="relative aspect-square overflow-hidden rounded border border-border bg-surface p-2 sm:p-2.5">
+            <div className="relative h-full w-full overflow-hidden rounded">
               <Image
                 src="/images/ava1.JPG"
                 alt={`${profile.name[locale]} - ${profile.role[locale]}`}
                 fill
                 preload
                 unoptimized
-                className="object-cover object-[90%] transition-transform duration-500 ease-out group-hover:scale-150"
+                className="object-cover object-[90%]"
               />
             </div>
           </div>

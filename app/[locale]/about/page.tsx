@@ -108,7 +108,7 @@ export default async function AboutPage({ params }: AboutPageProps) {
           {aboutFocusAreas.map((item) => (
             <span
               key={item.name[locale]}
-              className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium text-foreground shadow-2xs transition-colors hover:border-accent hover:text-accent"
+              className="inline-flex items-center gap-2 rounded border border-border bg-surface px-4 py-2 text-sm font-medium text-foreground transition-colors duration-150 ease-out hover:border-border-strong hover:bg-surface-soft hover:text-accent"
             >
               {item.emoji && (
                 <span className="text-base select-none" aria-hidden="true">
@@ -139,7 +139,7 @@ export default async function AboutPage({ params }: AboutPageProps) {
         <div className="mt-6">
           <Link
             href={localePath(locale, "/photos/goc-anh-cua-dat")}
-            className="group inline-flex items-center gap-2 rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium text-foreground shadow-2xs transition-all duration-200 hover:border-accent hover:text-accent hover:shadow-xs active:scale-[0.98]"
+            className="group inline-flex items-center gap-2 rounded border border-border bg-surface px-4 py-2 text-sm font-medium text-foreground transition-colors duration-150 ease-out hover:border-border-strong hover:bg-surface-soft hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2"
           >
             <span className="text-base select-none" aria-hidden="true">
               📸

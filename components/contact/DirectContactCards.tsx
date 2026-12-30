@@ -31,7 +31,7 @@ export function DirectContactCards({ email, phone, labels }: DirectContactCardsP
     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
       {/* 1. Email Card */}
       {email && (
-        <div className="group flex flex-col justify-between rounded-xl border border-border bg-surface p-5 transition-all duration-200 hover:border-accent/40 hover:bg-surface-soft/30 hover:shadow-xs">
+        <div className="group flex flex-col justify-between rounded border border-border bg-surface p-5 transition-colors duration-150 ease-out hover:border-border-strong">
           <div>
             <div className="flex items-center gap-2 text-muted transition-colors group-hover:text-accent">
               <svg
@@ -63,10 +63,10 @@ export function DirectContactCards({ email, phone, labels }: DirectContactCardsP
             <button
               type="button"
               onClick={() => handleCopy(email, "email")}
-              className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-all duration-150 cursor-pointer shadow-2xs active:scale-[0.98] ${
+              className={`inline-flex items-center gap-1.5 rounded border px-3 py-1.5 text-xs font-medium transition-colors duration-150 ease-out cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 ${
                 copiedTarget === "email"
-                  ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
-                  : "border-border bg-surface-soft text-foreground hover:border-accent hover:text-accent"
+                  ? "border-success-ink/30 bg-success-bg text-success-ink"
+                  : "border-border bg-surface-soft text-foreground hover:border-border-strong hover:text-accent"
               }`}
             >
               {copiedTarget === "email" ? (
@@ -98,7 +98,7 @@ export function DirectContactCards({ email, phone, labels }: DirectContactCardsP
 
             <a
               href={`mailto:${email}`}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-surface-soft px-3 py-1.5 text-xs font-medium text-foreground transition-all duration-150 hover:border-accent hover:text-accent shadow-2xs active:scale-[0.98]"
+              className="inline-flex items-center gap-1.5 rounded border border-border bg-surface-soft px-3 py-1.5 text-xs font-medium text-foreground transition-colors duration-150 ease-out hover:border-border-strong hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2"
             >
               <svg
                 className="size-3.5"
@@ -122,7 +122,7 @@ export function DirectContactCards({ email, phone, labels }: DirectContactCardsP
 
       {/* 2. Phone Card */}
       {phone && (
-        <div className="group flex flex-col justify-between rounded-xl border border-border bg-surface p-5 transition-all duration-200 hover:border-accent/40 hover:bg-surface-soft/30 hover:shadow-xs">
+        <div className="group flex flex-col justify-between rounded border border-border bg-surface p-5 transition-colors duration-150 ease-out hover:border-border-strong">
           <div>
             <div className="flex items-center gap-2 text-muted transition-colors group-hover:text-accent">
               <svg
@@ -154,10 +154,10 @@ export function DirectContactCards({ email, phone, labels }: DirectContactCardsP
             <button
               type="button"
               onClick={() => handleCopy(phone, "phone")}
-              className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-all duration-150 cursor-pointer shadow-2xs active:scale-[0.98] ${
+              className={`inline-flex items-center gap-1.5 rounded border px-3 py-1.5 text-xs font-medium transition-colors duration-150 ease-out cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 ${
                 copiedTarget === "phone"
-                  ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
-                  : "border-border bg-surface-soft text-foreground hover:border-accent hover:text-accent"
+                  ? "border-success-ink/30 bg-success-bg text-success-ink"
+                  : "border-border bg-surface-soft text-foreground hover:border-border-strong hover:text-accent"
               }`}
             >
               {copiedTarget === "phone" ? (

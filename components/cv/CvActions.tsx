@@ -40,7 +40,7 @@ export function CvActions({ printLabel, downloadLabel }: CvActionsProps) {
       <button
         type="button"
         onClick={handlePrint}
-        className="inline-flex items-center justify-center gap-2 rounded-md border border-border bg-surface px-4 py-2.5 text-sm font-medium text-foreground shadow-xs transition-colors hover:border-border-strong hover:bg-surface-soft focus-visible:outline-2 focus-visible:outline-offset-2 w-full sm:w-auto"
+        className="inline-flex items-center justify-center gap-2 rounded border border-border-strong/70 bg-surface px-4 py-2.5 text-sm font-medium text-foreground transition-colors duration-150 ease-out hover:border-border-strong hover:bg-surface-soft hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 w-full sm:w-auto cursor-pointer"
         aria-label={printLabel}
       >
         <svg
@@ -64,7 +64,7 @@ export function CvActions({ printLabel, downloadLabel }: CvActionsProps) {
       <a
         href="/pdf/CV_example.pdf"
         download="CV_Vu_Tien_Dat.pdf"
-        className="inline-flex items-center justify-center gap-2 rounded-md bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground shadow-xs transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 w-full sm:w-auto"
+        className="inline-flex items-center justify-center gap-2 rounded bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground transition-colors duration-150 ease-out hover:bg-primary-hover active:bg-primary-active focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:underline w-full sm:w-auto"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
