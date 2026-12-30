@@ -31,7 +31,7 @@ export function SkillList({ groups, locale, emptyMessage }: SkillListProps) {
             {group.skills.map((skill) => (
               <span
                 key={skill}
-                className="inline-flex items-center rounded-md border border-border bg-surface px-2.5 py-1 font-mono text-xs font-medium text-foreground transition-all duration-150 hover:border-accent hover:text-accent sm:text-[13px]"
+                className="inline-flex items-center rounded border border-border bg-surface px-2.5 py-1 font-mono text-xs font-medium text-foreground transition-colors duration-150 ease-out hover:border-border-strong hover:bg-surface-soft hover:text-accent sm:text-[13px]"
               >
                 {skill}
               </span>

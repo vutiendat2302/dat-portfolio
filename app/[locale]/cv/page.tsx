@@ -55,7 +55,7 @@ export default async function CvPage({ params }: CvPageProps) {
       </div>
 
       {/* Printable Resume Sheet - Formatted to exactly match CV_example.pdf */}
-      <article className="mx-auto max-w-4xl rounded-xl border border-border bg-surface p-6 sm:p-10 lg:p-12 shadow-xs print:max-w-none print:border-none print:bg-transparent print:p-0 print:shadow-none text-foreground font-sans">
+      <article className="mx-auto max-w-4xl rounded border border-border bg-surface p-6 sm:p-10 lg:p-12 print:max-w-none print:border-none print:bg-transparent print:p-0 print:shadow-none text-foreground font-sans">
         
         {/* Header: Centered Name & Contact Info */}
         <header className="text-center border-b border-border/60 pb-5">

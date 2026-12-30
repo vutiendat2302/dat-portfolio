@@ -42,7 +42,7 @@ export function AlbumCard({
   return (
     <Link
       href={albumUrl}
-      className="group relative flex flex-col text-left transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 hover:-translate-y-1"
+      className="group relative flex flex-col text-left transition-colors duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-4"
     >
       {/* Cover image container - sharp corners, pure image */}
       <div className="relative aspect-[16/10] w-full overflow-hidden border border-border bg-surface transition-colors group-hover:border-border-strong rounded-none">
@@ -54,8 +54,8 @@ export function AlbumCard({
         />
 
         {/* Hover viewing cue overlay */}
-        <div className="absolute inset-0 bg-black/25 opacity-0 transition-opacity duration-200 group-hover:opacity-100 flex items-center justify-center">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-black/80 px-3.5 py-1.5 text-xs font-medium text-white backdrop-blur-xs shadow-md">
+        <div className="absolute inset-0 bg-[#081830]/35 opacity-0 transition-opacity duration-150 group-hover:opacity-100 flex items-center justify-center">
+          <span className="inline-flex items-center gap-1.5 rounded border border-[#304B67] bg-[#081830]/90 px-3.5 py-1.5 text-xs font-medium text-[#F8FBFC]">
             <svg
               className="size-3.5 fill-none stroke-current"
               strokeWidth="2"

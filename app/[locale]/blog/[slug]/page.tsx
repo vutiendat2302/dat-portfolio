@@ -56,7 +56,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       <article className="mx-auto max-w-4xl">
         {post.isFallback ? (
           <div
-            className="mb-8 flex items-start gap-3 rounded-lg border border-border bg-surface-muted/60 p-4 text-sm text-foreground"
+            className="mb-8 flex items-start gap-3 rounded border border-info-ink/20 bg-info-bg p-4 text-sm text-info-ink"
             role="status"
           >
             <span className="text-base select-none" aria-hidden="true">
@@ -75,7 +75,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
             <Link
               href={localePath(locale, "/blog")}
-              className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg border border-border bg-surface px-3.5 py-2 text-xs sm:text-sm font-medium text-foreground shadow-2xs transition-all duration-150 hover:border-accent hover:text-accent hover:bg-surface-soft focus-visible:outline-2 focus-visible:outline-offset-2 w-fit cursor-pointer self-start sm:self-auto"
+              className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded border border-border bg-surface px-3.5 py-2 text-xs sm:text-sm font-medium text-foreground transition-colors duration-150 ease-out hover:border-border-strong hover:bg-surface-soft hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 w-fit cursor-pointer self-start sm:self-auto"
             >
               <span aria-hidden="true">←</span>
               <span>{dictionary.blog.back}</span>
@@ -105,7 +105,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               {post.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="inline-flex items-center rounded-md border border-border/80 bg-surface px-2.5 py-1 text-xs text-muted"
+                  className="inline-flex items-center rounded border border-border bg-surface px-2.5 py-1 text-xs text-muted"
                 >
                   #{tag}
                 </span>

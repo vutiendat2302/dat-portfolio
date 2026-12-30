@@ -27,10 +27,34 @@ html.dark .header-logo-dark {
   --color-border: var(--border);
   --color-border-strong: var(--border-strong);
   --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-active: var(--primary-active);
   --color-primary-foreground: var(--primary-foreground);
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
   --color-accent-hover: var(--accent-hover);
+  --color-focus: var(--focus);
+  --color-secondary-accent: var(--secondary-accent);
+
+  --color-success-bg: var(--success-bg);
+  --color-success-ink: var(--success-ink);
+  --color-warning-bg: var(--warning-bg);
+  --color-warning-ink: var(--warning-ink);
+  --color-error-bg: var(--error-bg);
+  --color-error-ink: var(--error-ink);
+  --color-info-bg: var(--info-bg);
+  --color-info-ink: var(--info-ink);
+
+  --color-ice-50: #f2fafc;
+  --color-ice-100: #e1f6fa;
+  --color-ice-200: #c4ebf3;
+  --color-ice-300: #96dcec;
+  --color-ice-400: #70cadd;
+  --color-ice-500: #50b0c6;
+  --color-ice-600: #408da3;
+  --color-ice-700: #367286;
+  --color-ice-800: #315c6d;
+  --color-ice-900: #30485a;
 
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
@@ -39,46 +63,80 @@ html.dark .header-logo-dark {
 @layer base {
   :root {
     color-scheme: light;
-    --background: #f8fafc;
+    --background: #f8fbfc;
     --surface: #ffffff;
-    --surface-soft: #f1f5f9;
-    --foreground: #0f172a;
-    --muted: #475569;
-    --subtle: #7b8798;
-    --border: #e2e8f0;
-    --border-strong: #cbd5e1;
-    --primary: #0f172a;
-    --primary-foreground: #ffffff;
-    --accent: #2563eb;
-    --accent-soft: #eff6ff;
-    --accent-hover: #1d4ed8;
-    --grid-color: rgb(37 99 235 / 7%);
-    --glow-color: rgb(79 70 229 / 10%);
-    --shadow-color: rgb(15 23 42 / 12%);
-    --selection-background: #dbeafe;
-    --selection-foreground: #172554;
+    --surface-soft: #f2fafc;
+    --foreground: #30485a;
+    --muted: #536b7a;
+    --subtle: #687f8b;
+    --border: #d3e4ea;
+    --border-strong: #687f8b;
+    --primary: #96dcec;
+    --primary-hover: #83d4e8;
+    --primary-active: #70cadd;
+    --primary-foreground: #30485a;
+    --accent: #315c6d;
+    --accent-soft: #e1f6fa;
+    --accent-hover: #30485a;
+    --focus: #081830;
+    --secondary-accent: #b8dcd2;
+
+    --success-bg: #dbf3e9;
+    --success-ink: #205e4b;
+    --warning-bg: #fff0d9;
+    --warning-ink: #75490c;
+    --error-bg: #fce3e9;
+    --error-ink: #8d304b;
+    --info-bg: #e1f6fa;
+    --info-ink: #285d78;
+
+    --grid-color: rgb(49 92 109 / 8%);
+    --glow-color: rgb(150 220 236 / 18%);
+    --shadow-color: rgb(8 24 48 / 10%);
+    --selection-background: #c4ebf3;
+    --selection-foreground: #081830;
+    --code-block-bg: #081830;
+    --code-block-border: #304b67;
+    --code-block-fg: #f8fbfc;
   }
 
   .dark {
     color-scheme: dark;
-    --background: #090d14;
-    --surface: #0f1623;
-    --surface-soft: #151d2b;
-    --foreground: #f8fafc;
-    --muted: #cbd5e1;
-    --subtle: #8b98aa;
-    --border: #253044;
-    --border-strong: #3a4961;
-    --primary: #f8fafc;
-    --primary-foreground: #0b1120;
-    --accent: #60a5fa;
-    --accent-soft: #14213a;
-    --accent-hover: #93c5fd;
-    --grid-color: rgb(96 165 250 / 8%);
-    --glow-color: rgb(129 140 248 / 16%);
+    --background: #081830;
+    --surface: #102641;
+    --surface-soft: #152e4d;
+    --foreground: #f8fbfc;
+    --muted: #b8cfdf;
+    --subtle: #85a4bb;
+    --border: #304b67;
+    --border-strong: #85a4bb;
+    --primary: #96dcec;
+    --primary-hover: #83d4e8;
+    --primary-active: #70cadd;
+    --primary-foreground: #30485a;
+    --accent: #96dcec;
+    --accent-soft: #1a3854;
+    --accent-hover: #c4ebf3;
+    --focus: #96dcec;
+    --secondary-accent: #244b48;
+
+    --success-bg: #193e37;
+    --success-ink: #a9e7cf;
+    --warning-bg: #49391f;
+    --warning-ink: #ffe1a3;
+    --error-bg: #4c2936;
+    --error-ink: #ffbdcc;
+    --info-bg: #203f54;
+    --info-ink: #bdeaff;
+
+    --grid-color: rgb(150 220 236 / 8%);
+    --glow-color: rgb(150 220 236 / 14%);
     --shadow-color: rgb(0 0 0 / 32%);
-    --selection-background: #1e3a8a;
-    --selection-foreground: #eff6ff;
+    --selection-background: #203f54;
+    --selection-foreground: #f8fbfc;
+    --code-block-bg: #051123;
+    --code-block-border: #304b67;
+    --code-block-fg: #f8fbfc;
   }
 
   * {
@@ -94,9 +152,6 @@ html.dark .header-logo-dark {
     overflow-x: clip;
     background: var(--color-background);
     color: var(--color-foreground);
-    transition:
-      background-color 200ms ease,
-      color 200ms ease;
   }
 
   ::selection {
@@ -105,7 +160,7 @@ html.dark .header-logo-dark {
   }
 
   :focus-visible {
-    outline-color: var(--color-accent);
+    outline-color: var(--color-focus);
   }
 
   .article-content {
@@ -126,42 +181,70 @@ html.dark .header-logo-dark {
   .article-content h6 {
     scroll-margin-top: 6rem;
     color: var(--foreground);
-    font-weight: 550;
-    letter-spacing: -0.025em;
-    line-height: 1.3;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.35;
   }
 
-  .article-content h1 { font-size: 2.25rem; }
-  .article-content h2 { margin-top: 3rem; font-size: 1.75rem; }
-  .article-content h3 { margin-top: 2.5rem; font-size: 1.35rem; }
-  .article-content h4 { margin-top: 2rem; font-size: 1.125rem; }
+  .article-content h1 {
+    font-size: 2.25rem;
+    font-weight: 700;
+  }
+
+  .article-content h2 {
+    margin-top: 3rem;
+    font-size: 1.75rem;
+    font-weight: 700;
+  }
+
+  .article-content h3 {
+    margin-top: 2.5rem;
+    font-size: 1.35rem;
+  }
+
+  .article-content h4 {
+    margin-top: 2rem;
+    font-size: 1.125rem;
+  }
 
   .article-content ul,
   .article-content ol {
     padding-left: 1.5rem;
   }
 
-  .article-content ul { list-style: disc; }
-  .article-content ol { list-style: decimal; }
-  .article-content li + li { margin-top: 0.5rem; }
+  .article-content ul {
+    list-style: disc;
+  }
+
+  .article-content ol {
+    list-style: decimal;
+  }
+
+  .article-content li + li {
+    margin-top: 0.5rem;
+  }
 
   .article-content a {
     color: var(--accent);
     text-decoration: underline;
-    text-decoration-color: color-mix(in srgb, var(--accent) 35%, transparent);
+    text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
     text-underline-offset: 0.25rem;
   }
 
-  .article-content a:hover { color: var(--accent-hover); }
+  .article-content a:hover {
+    color: var(--accent-hover);
+    text-decoration-color: currentColor;
+  }
 
   .article-content blockquote {
-    border-left: 2px solid var(--accent);
+    border-left: 2px solid var(--primary);
     padding-left: 1.25rem;
     color: var(--muted);
     font-style: italic;
   }
 
   .article-content code:not(pre code) {
+    border: 1px solid var(--border);
     border-radius: 0.25rem;
     background: var(--surface-soft);
     padding: 0.125rem 0.375rem;
@@ -173,11 +256,11 @@ html.dark .header-logo-dark {
   .article-content pre {
     max-width: 100%;
     overflow-x: auto;
-    border: 1px solid #252f42;
-    border-radius: 0.5rem;
-    background: #101722;
+    border: 1px solid var(--code-block-border);
+    border-radius: 0.25rem;
+    background: var(--code-block-bg);
     padding: 1.25rem;
-    color: #e2e8f0;
+    color: var(--code-block-fg);
     font-family: var(--font-geist-mono), monospace;
     font-size: 0.875rem;
     line-height: 1.7;
@@ -206,16 +289,13 @@ html.dark .header-logo-dark {
   .article-content img {
     height: auto;
     max-width: 100%;
-    border-radius: 0.5rem;
+    border-radius: 0.25rem;
   }
 }
 
 @layer utilities {
   .theme-surface {
-    transition:
-      background-color 200ms ease,
-      border-color 200ms ease,
-      color 200ms ease;
+    /* Theme switches remain instant per Arctic Blue v6 motion guidelines */
   }
 
   .technical-grid {
@@ -228,7 +308,7 @@ html.dark .header-logo-dark {
   }
 
   .page-enter {
-    animation: page-in 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: page-in 180ms ease-out both;
   }
 
   .flow-line {
@@ -245,8 +325,8 @@ html.dark .header-logo-dark {
     background-repeat: no-repeat;
     background-size: 0 1px;
     transition:
-      color 200ms ease,
-      background-size 200ms ease;
+      color 120ms ease-out,
+      background-size 120ms ease-out;
   }
 
   .link-underline:hover {
@@ -255,7 +335,7 @@ html.dark .header-logo-dark {
 
   @supports (animation-timeline: view()) {
     .reveal {
-      animation: reveal-in 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: reveal-in 360ms ease-out both;
       animation-range: entry 8% cover 28%;
       animation-timeline: view();
     }
@@ -265,7 +345,7 @@ html.dark .header-logo-dark {
 @keyframes page-in {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(4px);
   }
 
   to {
@@ -311,7 +391,7 @@ html.dark .header-logo-dark {
 @keyframes reveal-in {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(4px);
   }
 
   to {

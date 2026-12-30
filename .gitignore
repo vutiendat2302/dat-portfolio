@@ -134,3 +134,10 @@ temp/
 *.tmp
 *.bak
 *.swp
+
+
+# ------------------------------------------------------------------------------
+# 7. Brand Kit Archive (contains private vault & internal kit assets)
+# ------------------------------------------------------------------------------
+vtd-brand-kit-full.zip
+brand-kit/

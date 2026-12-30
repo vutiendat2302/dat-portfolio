@@ -58,10 +58,11 @@ export async function generateMetadata({ params }: LocaleLayoutProps): Promise<M
     description: dictionary.metadata.siteDescription,
     icons: {
       icon: [
-        { url: "/images/logo.png" },
+        { url: "/brand/vtd-logo-symbol-slate.svg", type: "image/svg+xml", media: "(prefers-color-scheme: light)" },
+        { url: "/brand/vtd-logo-symbol-white.svg", type: "image/svg+xml", media: "(prefers-color-scheme: dark)" },
         { url: "/favicon.ico" },
       ],
-      apple: "/images/logo.png",
+      apple: "/icon.png",
     },
     alternates: { canonical, languages },
     openGraph: {

@@ -59,7 +59,7 @@ export function PhotoGallery({ albums, locale, dictionary }: PhotoGalleryProps) 
           {/* Right Action Button: Kèo chụp ảnh */}
           <Link
             href={localePath(locale, "/contact")}
-            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground shadow-2xs transition-all duration-150 hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 w-fit"
+            className="inline-flex shrink-0 items-center justify-center gap-2 rounded bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-colors duration-150 ease-out hover:bg-primary-hover active:bg-primary-active focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:underline w-fit"
           >
             <span>{t.ctaButton}</span>
           </Link>
@@ -70,10 +70,10 @@ export function PhotoGallery({ albums, locale, dictionary }: PhotoGalleryProps) 
           <button
             type="button"
             onClick={() => handleTabChange("me")}
-            className={`inline-flex items-center rounded-lg px-4 py-2 text-sm font-medium transition-all duration-150 focus-visible:outline-2 cursor-pointer ${
+            className={`inline-flex items-center rounded px-4 py-2 text-sm font-medium transition-colors duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 cursor-pointer ${
               activeTab === "me"
-                ? "bg-primary text-primary-foreground shadow-2xs"
-                : "border border-border bg-surface text-muted hover:border-border-strong hover:bg-accent hover:text-foreground"
+                ? "bg-primary font-semibold text-primary-foreground"
+                : "border border-border bg-surface text-muted hover:border-border-strong hover:bg-surface-soft hover:text-foreground"
             }`}
           >
             {t.tabs.me}
@@ -82,10 +82,10 @@ export function PhotoGallery({ albums, locale, dictionary }: PhotoGalleryProps) 
           <button
             type="button"
             onClick={() => handleTabChange("everyone")}
-            className={`inline-flex items-center rounded-lg px-4 py-2 text-sm font-medium transition-all duration-150 focus-visible:outline-2 cursor-pointer ${
+            className={`inline-flex items-center rounded px-4 py-2 text-sm font-medium transition-colors duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 cursor-pointer ${
               activeTab === "everyone"
-                ? "bg-primary text-primary-foreground shadow-2xs"
-                : "border border-border bg-surface text-muted hover:border-border-strong hover:bg-accent hover:text-foreground"
+                ? "bg-primary font-semibold text-primary-foreground"
+                : "border border-border bg-surface text-muted hover:border-border-strong hover:bg-surface-soft hover:text-foreground"
             }`}
           >
             {t.tabs.everyone}

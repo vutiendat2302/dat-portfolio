@@ -48,7 +48,7 @@ export function MobileMenu({
         aria-expanded={open}
         aria-controls="mobile-navigation"
         aria-label={open ? dictionary.navigation.closeMenu : dictionary.navigation.menu}
-        className="grid size-11 place-items-center rounded-md border border-border bg-surface text-foreground transition-colors hover:border-border-strong focus-visible:outline-2 focus-visible:outline-offset-2"
+        className="grid size-11 place-items-center rounded border border-border bg-surface text-foreground transition-colors duration-150 ease-out hover:border-border-strong hover:bg-surface-soft focus-visible:outline-2 focus-visible:outline-offset-2"
       >
         <span className="font-mono text-lg" aria-hidden="true">
           {open ? "×" : "≡"}
@@ -58,7 +58,7 @@ export function MobileMenu({
       <div
         id="mobile-navigation"
         hidden={!open}
-        className="absolute inset-x-0 top-full border-b border-border bg-surface px-5 py-6 shadow-[0_16px_30px_var(--shadow-color)] motion-safe:animate-[menu-in_180ms_ease-out]"
+        className="absolute inset-x-0 top-full border-b border-border-strong bg-surface px-5 py-6 motion-safe:animate-[menu-in_180ms_ease-out]"
       >
         <nav aria-label={dictionary.navigation.menu}>
           <ul className="grid">
@@ -99,7 +99,7 @@ export function MobileMenu({
                     <span>{link.label}</span>
                     {active && (
                       <span
-                        className="size-2 rounded-full bg-accent"
+                        className="size-2 rounded-full bg-primary"
                         aria-hidden="true"
                       />
                     )}
@@ -126,7 +126,7 @@ export function MobileMenu({
               href={link.href}
               target="_blank"
               rel="noreferrer"
-              className="link-underline rounded-sm hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 truncate"
+              className="link-underline rounded hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 truncate"
             >
               {link.label} ↗︎
             </a>

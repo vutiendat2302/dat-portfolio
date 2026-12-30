@@ -17,27 +17,24 @@ interface CertificateGalleryProps {
   };
 }
 
-// Category badge colors (3 clean categories: Giấy khen, Chứng chỉ, Giấy chứng nhận)
+// Category badge colors using official Arctic Blue semantic status tokens
 function getCategoryBadge(categoryVi: string) {
   switch (categoryVi) {
     case "Giấy khen":
       return {
-        badge:
-          "bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-500/25",
-        dot: "bg-amber-500",
+        badge: "bg-warning-bg text-warning-ink border-warning-ink/20",
+        dot: "bg-warning-ink",
       };
     case "Chứng chỉ":
       return {
-        badge:
-          "bg-blue-500/10 text-blue-700 dark:text-blue-400 border-blue-500/25",
-        dot: "bg-blue-500",
+        badge: "bg-info-bg text-info-ink border-info-ink/20",
+        dot: "bg-info-ink",
       };
     case "Giấy chứng nhận":
     default:
       return {
-        badge:
-          "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/25",
-        dot: "bg-emerald-500",
+        badge: "bg-success-bg text-success-ink border-success-ink/20",
+        dot: "bg-success-ink",
       };
   }
 }
@@ -132,13 +129,13 @@ export function CertificateGallery({ items, locale, labels }: CertificateGallery
               key={cert.id}
               type="button"
               onClick={() => setActiveCert(cert)}
-              className="group relative flex flex-col justify-between rounded-xl border border-border/80 bg-surface p-4 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-accent/40 hover:bg-surface-soft/40 hover:shadow-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent cursor-pointer"
+              className="group relative flex flex-col justify-between rounded border border-border bg-surface p-4 text-left transition-colors duration-150 ease-out hover:border-border-strong hover:bg-surface-soft/50 focus-visible:outline-2 focus-visible:outline-offset-2 cursor-pointer"
             >
               <div>
                 {/* Header: Category Badge with colored dot & Year */}
                 <div className="flex items-center justify-between gap-2">
                   <span
-                    className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-medium ${categoryStyle.badge}`}
+                    className={`inline-flex items-center gap-1.5 rounded border px-2.5 py-0.5 text-xs font-medium ${categoryStyle.badge}`}
                   >
                     <span
                       className={`size-1.5 rounded-full ${categoryStyle.dot}`}
@@ -202,7 +199,7 @@ export function CertificateGallery({ items, locale, labels }: CertificateGallery
           <button
             type="button"
             onClick={handleShowMore}
-            className="inline-flex items-center gap-2 rounded-lg border border-border bg-surface px-4 py-2 text-xs sm:text-sm font-medium text-foreground transition-all duration-150 hover:border-accent hover:text-accent hover:shadow-2xs active:scale-[0.98] cursor-pointer"
+            className="inline-flex items-center gap-2 rounded border border-border bg-surface px-4 py-2 text-xs sm:text-sm font-medium text-foreground transition-colors duration-150 ease-out hover:border-border-strong hover:bg-surface-soft hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 cursor-pointer"
           >
             <span>{showMoreText}</span>
             <span aria-hidden="true">↓</span>
@@ -213,7 +210,7 @@ export function CertificateGallery({ items, locale, labels }: CertificateGallery
           <button
             type="button"
             onClick={handleShowLess}
-            className="inline-flex items-center gap-2 rounded-lg border border-border bg-surface px-4 py-2 text-xs sm:text-sm font-medium text-muted transition-all duration-150 hover:border-border-strong hover:text-foreground hover:shadow-2xs active:scale-[0.98] cursor-pointer"
+            className="inline-flex items-center gap-2 rounded border border-border bg-surface px-4 py-2 text-xs sm:text-sm font-medium text-muted transition-colors duration-150 ease-out hover:border-border-strong hover:bg-surface-soft hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 cursor-pointer"
           >
             <span>{showLessText}</span>
             <span aria-hidden="true">↑</span>
@@ -229,11 +226,11 @@ export function CertificateGallery({ items, locale, labels }: CertificateGallery
             role="dialog"
             aria-modal="true"
             aria-labelledby="cert-modal-title"
-            className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-sm transition-opacity"
+            className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 bg-[#081830]/80 backdrop-blur-sm transition-opacity"
             onClick={() => setActiveCert(null)}
           >
             <div
-              className="relative flex flex-col w-full max-w-4xl max-h-[92vh] rounded-2xl border border-border bg-surface shadow-2xl overflow-hidden motion-safe:animate-in motion-safe:fade-in-50 motion-safe:zoom-in-95"
+              className="relative flex flex-col w-full max-w-4xl max-h-[92vh] rounded border border-border bg-surface overflow-hidden motion-safe:animate-[page-in_180ms_ease-out]"
               onClick={(e) => e.stopPropagation()}
             >
               {/* Modal Top Header */}
@@ -244,7 +241,7 @@ export function CertificateGallery({ items, locale, labels }: CertificateGallery
                       const categoryStyle = getCategoryBadge(activeCert.category.vi);
                       return (
                         <span
-                          className={`inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-[11px] font-medium ${categoryStyle.badge}`}
+                          className={`inline-flex items-center gap-1.5 rounded border px-2 py-0.5 text-[11px] font-medium ${categoryStyle.badge}`}
                         >
                           <span
                             className={`size-1.5 rounded-full ${categoryStyle.dot}`}
@@ -277,7 +274,7 @@ export function CertificateGallery({ items, locale, labels }: CertificateGallery
                     href={activeCert.file}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-surface px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:border-accent hover:text-accent shadow-2xs"
+                    className="inline-flex items-center gap-1.5 rounded border border-border bg-surface px-3 py-1.5 text-xs font-medium text-foreground transition-colors duration-150 ease-out hover:border-border-strong hover:bg-surface-soft hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2"
                   >
                     <span>{openNewTabText}</span>
                     <span aria-hidden="true">↗</span>
@@ -286,7 +283,7 @@ export function CertificateGallery({ items, locale, labels }: CertificateGallery
                   <button
                     type="button"
                     onClick={() => setActiveCert(null)}
-                    className="inline-flex size-8 items-center justify-center rounded-lg border border-border text-muted transition-colors hover:border-accent hover:text-foreground cursor-pointer"
+                    className="inline-flex size-8 items-center justify-center rounded border border-border text-muted transition-colors duration-150 ease-out hover:border-border-strong hover:bg-surface-soft hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 cursor-pointer"
                     aria-label={closeText}
                   >
                     ✕
@@ -295,18 +292,18 @@ export function CertificateGallery({ items, locale, labels }: CertificateGallery
               </div>
 
               {/* Modal Body: Image or PDF Preview */}
-              <div className="flex-1 overflow-auto p-3 sm:p-6 bg-surface-soft/40 flex items-center justify-center min-h-[320px]">
+              <div className="flex-1 overflow-auto p-3 sm:p-6 bg-surface-soft flex items-center justify-center min-h-[320px]">
                 {activeCert.fileType === "image" ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
                     src={activeCert.file}
                     alt={activeCert.title[locale]}
-                    className="max-h-[72vh] w-auto max-w-full rounded-xl object-contain shadow-md"
+                    className="max-h-[72vh] w-auto max-w-full rounded border border-border object-contain"
                   />
                 ) : (
                   <iframe
                     src={activeCert.file}
-                    className="w-full h-[72vh] rounded-xl border border-border bg-surface"
+                    className="w-full h-[72vh] rounded border border-border bg-surface"
                     title={activeCert.title[locale]}
                   />
                 )}

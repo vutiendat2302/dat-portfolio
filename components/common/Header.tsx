@@ -35,26 +35,28 @@ export function Header({ locale, dictionary, blogTranslations }: HeaderProps) {
         {/* Logo Hình ảnh */}
         <Link
           href={localePath(locale, "")}
-          className="group flex items-center rounded-sm transition-transform duration-200 hover:scale-[1.02] focus-visible:outline-2 focus-visible:outline-offset-4"
+          className="group flex items-center rounded focus-visible:outline-2 focus-visible:outline-offset-4"
           aria-label={`${profile.name[locale]} Portfolio`}
         >
-          {/* Logo chữ đen dùng cho Light Theme (nền trắng) */}
+          {/* Logo màu Deep Slate #30485A dùng cho Light Theme (#F8FBFC) */}
           <Image
-            src="/images/logo_text_ngang_full.png"
+            src="/brand/vtd-logo-horizontal-slate.svg"
             alt={`${profile.name[locale]} Logo`}
-            width={130}
-            height={43}
+            width={121}
+            height={40}
             priority
-            className="header-logo-light h-8 w-auto object-contain sm:h-9"
+            unoptimized
+            className="header-logo-light h-9 w-auto object-contain sm:h-10"
           />
-          {/* Logo chữ trắng dùng cho Dark Theme (nền đen) */}
+          {/* Logo trắng dùng cho Dark Theme (#081830) */}
           <Image
-            src="/images/logo_text_nang_den_full.png"
+            src="/brand/vtd-logo-horizontal-white.svg"
             alt={`${profile.name[locale]} Logo`}
-            width={130}
-            height={43}
+            width={121}
+            height={40}
             priority
-            className="header-logo-dark h-8 w-auto object-contain sm:h-9"
+            unoptimized
+            className="header-logo-dark h-9 w-auto object-contain sm:h-10"
           />
         </Link>
 
